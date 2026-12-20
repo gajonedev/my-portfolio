@@ -59,7 +59,7 @@ export const projects: Project[] = [
     year: "2026",
     status: "live",
     featured: true,
-    link: "https://miss-mister-enset.gajone.dev",
+    link: "https://miss-mister-enset.com",
     role: "J'ai conçu et développé le site, le vote payant et l’espace d’administration du concours.",
     description:
       "Pour le comité d’organisation du concours Miss & Mister ENSET de Lokossa, j'ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès.",
@@ -672,11 +672,6 @@ export const projects: Project[] = [
 ];
 
 // Sous-ensemble mis en avant sur la page d'accueil
-export const projectsPreview = [
-  "miss-mister-enset",
-  "agrifresh",
-  "weman-lms",
-  "archiform",
-]
+export const projectsPreview = ["miss-mister-enset", "agrifresh", "weman-lms"]
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is Project => project !== undefined);
