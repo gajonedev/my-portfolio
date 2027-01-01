@@ -134,10 +134,11 @@ export const projects: Project[] = [
     scope: ["Application mobile", "Espace de gestion web", "Serveur commun", "Notifications et SMS"],
     name: "AgriFresh",
     sector: "Agriculture • Marketplace",
-    // status: "in-dev",
+    status: "live",
+    link: "https://play.google.com/store/apps/details?id=bj.agrifresh.app",
     year: "2026",
     featured: true,
-    role: "J’ai conçu et développé la solution pour AgroConnect, de l’architecture technique aux applications.",
+    role: "J’ai conçu et développé la solution pour AgroConnect, de l’architecture technique aux applications. J’ai aussi pris en charge sa mise en production.",
     description:
       "Pour AgroConnect, j’ai développé une plateforme qui met en relation les producteurs de produits frais et les consommateurs au Bénin, avec une application mobile et un espace de gestion web.",
     summary:
@@ -269,10 +270,10 @@ export const projects: Project[] = [
         "J’ai développé l’application mobile pour la mise en relation entre producteurs de produits frais et consommateurs.",
         "J’ai construit le dashboard web pour qu’AgroConnect administre la plateforme et gère son activité au même endroit.",
         "J’ai développé la gestion des données et l’authentification, puis j’ai intégré les services de notifications et de SMS.",
-        "J’ai préparé le déploiement. La mise en production reste une étape à venir.",
+        "J’ai préparé le déploiement, puis pris en charge la mise en production.",
       ],
       results: [
-        "Une application mobile pour les utilisateurs de la marketplace.",
+        "Une application mobile disponible sur le Play Store.",
         "Un dashboard web pour l’administration et la gestion de la plateforme.",
         "Un backend centralisé pour partager les données entre les deux applications.",
         "Un système de notifications et de SMS pour les échanges avec les utilisateurs.",
