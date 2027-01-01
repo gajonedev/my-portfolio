@@ -126,7 +126,11 @@ export default async function ProjectCaseStudyPage({
       >
         {project.status === "live" && project.link && (
           <p>
-            <MoreLink href={project.link}>Ouvrir le site en ligne</MoreLink>
+            <MoreLink href={project.link}>
+              {project.link.startsWith("https://play.google.com/")
+                ? "Voir l’application sur le Play Store"
+                : "Ouvrir le site en ligne"}
+            </MoreLink>
           </p>
         )}
       </PageHeader>
