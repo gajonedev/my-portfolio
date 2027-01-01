@@ -33,7 +33,7 @@ export const story: StoryStep[] = [
     text: "Derrière les écrans, je développe ce qui vérifie, calcule et enchaîne : les paiements, les droits d’accès, les messages, les décisions automatiques.",
     proof: {
       slug: "miss-mister-enset",
-      name: "Miss & Mister ENSET",
+      name: "Miss Mister ENSET",
       text: "Chaque vote est relié à un paiement confirmé, et un même paiement ne compte qu’une seule fois.",
     },
   },

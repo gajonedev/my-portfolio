@@ -32,7 +32,7 @@ export function serviceFromPath(path: string) {
     )
       return "creation-application-mobile";
     if (slug === "weman-lms") return "creation-application-web";
-    if (["archiform", "gain"].includes(slug || ""))
+    if (["archiform", "gain", "oripro"].includes(slug || ""))
       return "creation-site-vitrine";
   }
   if (/application-mobile|flutter/.test(path))

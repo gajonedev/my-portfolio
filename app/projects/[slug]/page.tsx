@@ -100,8 +100,10 @@ export default async function ProjectCaseStudyPage({
   const hasShots = project.images.some((image) => image.src);
   const studies = projects.filter((p) => p.caseStudy);
   const next = studies[(studies.findIndex((p) => p.slug === project.slug) + 1) % studies.length];
+  // A preview with a link is a site one can already open.
+  const online = Boolean(project.link) && project.status !== "in-dev";
   const resultsTitle =
-    project.status === "live"
+    project.status === "live" || online
       ? "Où en est le projet"
       : project.status === "in-dev"
         ? "Ce qui est en développement"
@@ -124,12 +126,14 @@ export default async function ProjectCaseStudyPage({
         ]}
         piece={hasShots ? undefined : projectPiece(project.slug)}
       >
-        {project.status === "live" && project.link && (
+        {online && project.link && (
           <p>
             <MoreLink href={project.link}>
               {project.link.startsWith("https://play.google.com/")
                 ? "Voir l’application sur le Play Store"
-                : "Ouvrir le site en ligne"}
+                : project.status === "preview"
+                  ? "Ouvrir l’aperçu en ligne"
+                  : "Ouvrir le site en ligne"}
             </MoreLink>
           </p>
         )}
