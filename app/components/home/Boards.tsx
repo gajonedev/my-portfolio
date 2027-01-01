@@ -9,10 +9,12 @@ import TitleBlock from "../ui/TitleBlock";
 
 // The two screenshots shown on each board: the large one, then the small one.
 const SHOTS: Record<string, [number, number]> = {
-  "miss-mister-enset": [0, 2],
+  "miss-mister-enset": [0, 3],
   agrifresh: [0, 2],
   "weman-lms": [0, 4],
 };
+// Large captures whose title reaches the right edge: they barely leave the board.
+const WIDE_TITLE = new Set(["miss-mister-enset"]);
 
 // Projects as large boards that come to lie on top of each other.
 export default function Boards() {
@@ -51,7 +53,7 @@ export default function Boards() {
                     Lire l’étude de cas
                   </span>
                 </div>
-                <div className="board-shots">
+                <div className={`board-shots ${WIDE_TITLE.has(project.slug) ? "board-shots-whole" : ""}`}>
                   {large?.src && (
                     <Image
                       src={large.src}

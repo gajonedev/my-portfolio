@@ -58,7 +58,7 @@ export const projects: Project[] = [
     slug: "miss-mister-enset",
     client: "Le comité d’organisation du concours",
     scope: ["Site public", "Vote payant par Mobile Money", "Espace d’administration"],
-    name: "Miss & Mister ENSET",
+    name: "Miss Mister ENSET",
     sector: "Événementiel • Vote en ligne",
     year: "2026",
     status: "live",
@@ -66,65 +66,85 @@ export const projects: Project[] = [
     link: "https://miss-mister-enset.com",
     role: "J’ai conçu et développé le site, le vote payant et l’espace d’administration du concours.",
     description:
-      "Pour le comité d’organisation du concours Miss & Mister ENSET de Lokossa, j’ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès.",
+      "Pour le comité d’organisation du concours Miss Mister ENSET de Lokossa, j’ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès.",
     impact:
-      "Le site est en ligne et le palmarès de la 8e édition y est publié.",
+      "Le palmarès de la 8e édition est publié sur le site, et la 9e édition s’y déroule.",
     summary:
-      "Pour le comité d’organisation du concours Miss & Mister ENSET de Lokossa, j’ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès. Le comité gère chaque édition depuis un espace d’administration.",
+      "Pour le comité d’organisation du concours Miss Mister ENSET de Lokossa, j’ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès. Le comité gère chaque édition depuis un espace d’administration.",
     tech: [
       "Next.js",
       "tRPC",
       "Drizzle ORM",
       "PostgreSQL",
-      "FedaPay",
-      "Cloudinary",
+      "FeexPay",
+      "Cloudflare R2",
       "GSAP",
     ],
     images: [
       {
-        src: "/projects/miss-mister-enset/1.webp",
-        alt: "Page d’accueil du concours Miss & Mister ENSET 2026",
+        src: "/projects/miss-mister-enset/accueil.webp",
+        alt: "Page d’accueil de l’édition 2027, pendant les votes de la présélection",
       },
       {
-        src: "/projects/miss-mister-enset/2.webp",
-        alt: "Podium de la grande finale",
+        src: "/projects/miss-mister-enset/candidats.webp",
+        alt: "Les candidats de la 9e édition",
       },
       {
-        src: "/projects/miss-mister-enset/3.webp",
-        alt: "Les candidates de la 8e édition",
+        src: "/projects/miss-mister-enset/vote.webp",
+        alt: "Le formulaire de vote, avec une candidate fictive",
       },
       {
-        src: "/projects/miss-mister-enset/4.webp",
-        alt: "Profil d’une candidate",
+        src: "/projects/miss-mister-enset/admin-tableau-de-bord.webp",
+        alt: "Administration : le tableau de bord du jour, avec des données de démonstration",
       },
       {
-        src: "/projects/miss-mister-enset/5.webp",
-        alt: "Présentation de l’événement",
+        src: "/projects/miss-mister-enset/admin-votes.webp",
+        alt: "Administration : le classement et l’ouverture des votes, avec des données de démonstration",
       },
       {
-        src: "/projects/miss-mister-enset/6.webp",
-        alt: "Galerie des moments forts",
+        src: "/projects/miss-mister-enset/admin-paiements.webp",
+        alt: "Administration : le suivi des paiements, avec des données de démonstration",
+      },
+      {
+        src: "/projects/miss-mister-enset/palmares.webp",
+        alt: "Le podium des Mister de la 8e édition",
+      },
+      {
+        src: "/projects/miss-mister-enset/profil.webp",
+        alt: "La fiche de Patricia, Miss ENSET 2026",
+      },
+      {
+        src: "/projects/miss-mister-enset/evenement.webp",
+        alt: "La présentation de l’événement",
+      },
+      {
+        src: "/projects/miss-mister-enset/photos.webp",
+        alt: "Les moments forts de l’édition 2026 en images",
       },
     ],
     caseStudy: {
       context:
-        "Le concours Miss & Mister ENSET a lieu chaque année à l’ENSET de Lokossa, dans le cadre de la Journée des Élèves Professeurs de l’Enseignement Technique (JEPET). Le comité d’organisation m’a confié le site de l’événement.",
+        "Le concours Miss Mister ENSET a lieu chaque année à l’ENSET de Lokossa, dans le cadre de la Journée des Élèves Professeurs de l’Enseignement Technique (JEPET). Le comité d’organisation m’a confié le site de l’événement.",
       problem:
         "Le comité voulait présenter les candidats, recueillir des votes payants en ligne et publier les résultats, tout en gérant lui-même chaque édition.",
       solution: [
         "J’ai conçu le site public : l’événement, les candidats, la galerie et les éditions précédentes.",
-        "J’ai intégré FedaPay pour le vote : le votant paie par Mobile Money et ses votes sont crédités après la confirmation du paiement.",
-        "Je traite chaque issue du paiement (réussi, échoué, expiré, remboursé) et je relis régulièrement les commandes restées ouvertes.",
-        "J’ai construit un espace d’administration par édition : candidats, médias, partenaires, ouverture et clôture des votes, suivi des paiements et publication du palmarès.",
+        "J’ai relié le vote à FeexPay : le votant choisit son nombre de votes et paie par Mobile Money. Ses votes sont crédités après la confirmation du paiement, et il peut recevoir un reçu par e-mail.",
+        "J’ai organisé le vote en deux temps : une présélection ouverte à tous les candidats, puis une grande finale où les compteurs repartent de zéro.",
+        "Je traite chaque issue du paiement (réussi, refusé, expiré, remboursé) et je relis les commandes restées en attente. En cas d’échec, le votant en voit la raison et peut recommencer.",
+        "J’ai construit l’espace d’administration : tableau de bord du jour, candidats, photos, textes du site, ouverture et clôture des votes, suivi des paiements et palmarès.",
+        "J’ai séparé les rôles : une partie de l’équipe prépare les contenus, et seuls les administrateurs publient, gèrent les votes et suivent les paiements.",
         "J’ai travaillé la mise en scène : ouverture animée, palmarès révélé au défilement, palette bordeaux et or propre au concours.",
       ],
       results: [
-        "Le site est en ligne avec les candidats et le palmarès de la 8e édition.",
+        "Le palmarès de la 8e édition est publié sur le site, et la 9e édition s’y déroule.",
         "Chaque vote est relié à un paiement confirmé, et le comité garde un journal des opérations.",
+        "Le comité retrouve les personnes dont le paiement n’a pas abouti et peut les recontacter.",
       ],
       highlights: [
-        "Un même paiement ne crédite les votes qu’une seule fois, même si FedaPay envoie plusieurs notifications.",
+        "Un même paiement ne crédite les votes qu’une seule fois, même si sa confirmation arrive plusieurs fois.",
         "J’ai limité les tentatives de paiement par appareil et par numéro pour éviter les abus.",
+        "Les places et les distinctions restent privées jusqu’à ce que le comité publie le palmarès.",
       ],
     },
   },
@@ -369,6 +389,62 @@ export const projects: Project[] = [
       highlights: [
         "J’ai séparé les tâches comme la génération des certificats et les emails du parcours de lecture.",
         "Je m’appuie sur Drizzle et PostgreSQL pour organiser les données et faire évoluer le schéma.",
+      ],
+    },
+  },
+  {
+    slug: "oripro",
+    scope: ["Conception visuelle", "Site d’une page", "Animations"],
+    role: "J’ai conçu et développé le site.",
+    images: [
+      {
+        src: "/projects/oripro/accueil.webp",
+        alt: "L’ouverture du site : l’aiguille de la boussole suit la souris",
+      },
+      {
+        src: "/projects/oripro/programmes.webp",
+        alt: "Les quatre programmes, placés aux points cardinaux",
+      },
+      {
+        src: "/projects/oripro/parcours.webp",
+        alt: "Le parcours en cinq étapes, tracé au fil du défilement",
+      },
+      {
+        src: "/projects/oripro/constat.webp",
+        alt: "Le constat de départ et ce qu’OriPro apporte",
+      },
+    ],
+    name: "OriPro",
+    sector: "Vitrine • Orientation professionnelle",
+    description:
+      "OriPro aide les étudiants et les jeunes diplômés à choisir leur voie. J’ai conçu son site autour d’une boussole, qui accompagne la lecture du début à la fin.",
+    impact:
+      "La page se lit comme un tour de boussole, de la mission jusqu’au contact.",
+    summary:
+      "OriPro aide les étudiants et les jeunes diplômés à choisir leur voie. J’ai conçu son site autour d’une boussole, qui accompagne la lecture du début à la fin. Chaque section porte un cap, et les programmes occupent les quatre points cardinaux.",
+    tech: ["Next.js", "React", "Tailwind CSS", "Motion"],
+    link: "https://oripro.gajone.dev",
+    year: "2026",
+    status: "preview",
+    caseStudy: {
+      context:
+        "OriPro est une initiative d’orientation professionnelle basée à Cotonou. Elle s’adresse aux étudiants et aux jeunes diplômés qui cherchent une filière, un métier ou la suite à donner à leur parcours.",
+      problem:
+        "Il fallait présenter l’initiative sur une seule page, dans un ton qui parle à des jeunes : dire ce qu’OriPro apporte, montrer ses programmes et donner envie de prendre contact.",
+      solution: [
+        "J’ai pris la boussole comme fil conducteur. Chaque section porte un cap, du nord pour la mission au nord-ouest pour le contact, et un repère en bas de l’écran indique où l’on se trouve.",
+        "Dans l’ouverture, l’aiguille suit la souris. Sur un écran tactile, elle oscille doucement autour du nord-est.",
+        "J’ai placé les quatre programmes aux points cardinaux : la boussole se tourne vers celui que l’on survole.",
+        "J’ai présenté le parcours en cinq étapes, sur un tracé qui avance avec le défilement.",
+        "Les boutons de contact ouvrent directement WhatsApp ou Facebook.",
+      ],
+      results: [
+        "Le site peut être consulté en ligne, à une adresse provisoire.",
+        "Certains contenus sont encore des exemples, à remplacer avant l’ouverture officielle.",
+      ],
+      highlights: [
+        "L’animation d’entrée ne se joue qu’une fois par visite.",
+        "Les mouvements s’arrêtent pour les personnes qui ont demandé moins d’animations sur leur appareil.",
       ],
     },
   },
