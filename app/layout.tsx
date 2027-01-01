@@ -1,32 +1,31 @@
-import { serializeJsonLd } from "@/lib/seo";
-import { themeScript } from "@/lib/theme";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "./globals.css";
-import "./editorial.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import MotionProvider from "./components/MotionProvider";
-import FloatingWhatsApp from "./components/ui/FloatingWhatsApp";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { localCities, siteConfig, contactInfo, socialLinks } from "@/data";
+import { contactInfo, localCities, siteConfig, socialLinks } from "@/data";
+import { introGate } from "@/lib/intro";
+import { serializeJsonLd } from "@/lib/seo";
+import { themeScript } from "@/lib/theme";
 import AcquisitionTracker from "./components/AcquisitionTracker";
-import NavigationFlag from "./components/NavigationFlag";
-import PageAnimations from "./components/motion/PageAnimations";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import Reveals from "./components/Reveals";
+import FloatingWhatsApp from "./components/ui/FloatingWhatsApp";
+import "./globals.css";
 
-// NeverMind, the typeface released by Xmind under the SIL Open Font License
-// (app/fonts/nevermind/OFL.txt). Self-hosted, subset to Latin for French.
-// Headings and body share it: globals.css maps --font-display to --font-body.
-const nevermind = localFont({
-  src: [
-    { path: "./fonts/nevermind/NeverMind-Light.woff2", weight: "300" },
-    { path: "./fonts/nevermind/NeverMind-Regular.woff2", weight: "400" },
-    { path: "./fonts/nevermind/NeverMind-Medium.woff2", weight: "500" },
-    { path: "./fonts/nevermind/NeverMind-DemiBold.woff2", weight: "600" },
-    { path: "./fonts/nevermind/NeverMind-Bold.woff2", weight: "700" },
-  ],
-  variable: "--font-body",
+// Both typefaces are under the SIL Open Font License, self-hosted and subset
+// to Latin: Marcellus (Astigmatic) for titles, Figtree (Erik Kennedy) to read.
+const marcellus = localFont({
+  src: "./fonts/marcellus/Marcellus-Regular.woff2",
+  weight: "400",
+  variable: "--font-marcellus",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+const figtree = localFont({
+  src: "./fonts/figtree/Figtree-Variable.woff2",
+  weight: "300 900",
+  variable: "--font-figtree",
   display: "swap",
   fallback: ["system-ui", "sans-serif"],
 });
@@ -36,7 +35,7 @@ const baseUrl = siteConfig.url;
 // The theme-color tag is created by themeScript (lib/theme.ts), which keeps it
 // in step with the chosen theme.
 export const viewport: Viewport = {
-  colorScheme: "dark light",
+  colorScheme: "light dark",
 };
 
 export const metadata: Metadata = {
@@ -46,8 +45,9 @@ export const metadata: Metadata = {
     template: "%s | Néhémie Gandonou",
   },
   description:
-    "Développeur web et mobile indépendant basé à Cotonou. Je conçois des plateformes web, des logiciels métier et des applications mobiles pour des entreprises et des porteurs de produit au Bénin et à distance.",
+    "Développeur de logiciels indépendant à Cotonou, je conçois et je développe vos logiciels de bout en bout : plateformes web, outils de gestion et applications mobiles, au Bénin et à distance.",
   applicationName: "Néhémie Gandonou",
+  manifest: "/manifest.json",
   authors: [{ name: "Néhémie Gandonou", url: baseUrl }],
   creator: "Néhémie Gandonou",
   keywords: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     "développeur Next.js Afrique",
     "création site web Bénin",
     "e-commerce Cotonou",
-    "SaaS Afrique de l'Ouest",
+    "SaaS Afrique de l’Ouest",
     "freelance Cotonou",
     "développeur Porto-Novo",
     "développeur Parakou",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Développeur Web & Mobile à Cotonou, Bénin | Néhémie Gandonou",
     description:
-      "Développeur indépendant au Bénin : plateformes web, logiciels métier et applications mobiles. Basé à Cotonou et disponible à distance.",
+      "Développeur de logiciels à Cotonou. Plateformes web, outils de gestion et applications mobiles, conçus et développés de bout en bout.",
     type: "website",
     url: baseUrl,
     siteName: "Néhémie Gandonou",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Développeur Web & Mobile à Cotonou, Bénin | Néhémie Gandonou",
     description:
-      "Développeur indépendant au Bénin : applications web avec Next.js et Node.js, applications mobiles avec Flutter et outils métier sur mesure.",
+      "Développeur de logiciels à Cotonou. Plateformes web, outils de gestion et applications mobiles, conçus et développés de bout en bout.",
     creator: "@gajonedev",
   },
   robots: {
@@ -116,7 +116,7 @@ const jsonLd = {
       url: baseUrl,
       image: `${baseUrl}/portrait.png`,
       sameAs: socialLinks.map((social) => social.href),
-      jobTitle: "Développeur Web & Mobile",
+      jobTitle: "Développeur de logiciels, web et mobile",
       worksFor: {
         "@type": "Organization",
         name: "Freelance",
@@ -128,6 +128,7 @@ const jsonLd = {
         addressCountry: "BJ",
       },
       knowsAbout: [
+        "Développement de logiciels",
         "Développement Web",
         "React",
         "Next.js",
@@ -182,7 +183,7 @@ const jsonLd = {
       "@id": `${baseUrl}/#website`,
       url: baseUrl,
       name: "Néhémie Gandonou",
-      description: "Développeur Web & Mobile freelance à Cotonou, Bénin",
+      description: siteConfig.description,
       publisher: { "@id": `${baseUrl}/#person` },
       inLanguage: "fr-BJ",
     },
@@ -195,32 +196,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // data-theme is set by themeScript before React takes over
-    <html lang="fr" suppressHydrationWarning>
+    // data-theme and data-intro are set by inline scripts before React takes over
+    <html
+      lang="fr"
+      className={`${marcellus.variable} ${figtree.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${introGate}` }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </head>
-      <body
-        className={`${nevermind.variable} antialiased bg-background text-foreground font-sans`}
-      >
-        <MotionProvider>
-          <a href="#main-content" className="skip-link">
-            Aller au contenu
-          </a>
-          <AcquisitionTracker />
-          <NavigationFlag />
-          <Header />
-          <main id="main-content" tabIndex={-1} className="pt-17 min-h-screen">
-            {children}
-          </main>
-          <Footer />
-          <PageAnimations />
-          <FloatingWhatsApp />
-        </MotionProvider>
+      <body>
+        <a href="#main-content" className="skip-link">
+          Aller au contenu
+        </a>
+        <AcquisitionTracker />
+        <Header />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+        <Reveals />
         <Analytics />
         <SpeedInsights />
       </body>

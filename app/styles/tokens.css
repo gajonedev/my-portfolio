@@ -1,0 +1,85 @@
+/*
+ * Colours of the logo: aubergine #2E1F3B, apricot #F09A76, pale lilac #EFEBF5,
+ * white. Everything else is a shade of these four. Apricot is never used for
+ * text on a light background (1.86:1): --accent-text is there for that.
+ */
+:root {
+  color-scheme: light;
+  --bg: #efebf5;
+  --sheet: #ffffff;
+  --raised: #f7f4fa;
+  --deep: #2e1f3b;
+  --ink: #2e1f3b;
+  --soft: #63527a;
+  --line: rgb(46 31 59 / 0.13);
+  --accent: #f09a76;
+  --on-accent: #2e1f3b;
+  --accent-text: #a84a24;
+  --button: #2e1f3b;
+  --on-button: #ffffff;
+  --tint: #fbe3d7;
+  --shade: 46 31 59;
+  --shadow: 0 1px 2px rgb(46 31 59 / 0.05), 0 28px 64px -32px rgb(46 31 59 / 0.28);
+  --danger: #a3283a;
+
+  --round: clamp(1.75rem, 4vw, 3.5rem);
+  --card: clamp(1.25rem, 2vw, 1.75rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1428;
+  --sheet: #281a34;
+  --raised: #33233f;
+  --deep: #150d1d;
+  --ink: #efebf5;
+  --soft: #b9abc9;
+  --line: rgb(239 235 245 / 0.15);
+  --accent-text: #f4ae8f;
+  --button: #efebf5;
+  --on-button: #2e1f3b;
+  --tint: #43283a;
+  --shade: 10 5 15;
+  --shadow: 0 1px 2px rgb(10 5 15 / 0.3), 0 28px 64px -28px rgb(10 5 15 / 0.7);
+  --danger: #ff9f9f;
+}
+
+/* Aubergine areas: the same tokens, seen from the dark side. */
+.deep {
+  color-scheme: dark;
+  --ink: #efebf5;
+  --soft: #c0b2d0;
+  --line: rgb(239 235 245 / 0.17);
+  --raised: #3a294a;
+  --accent-text: #f4ae8f;
+  --button: #f09a76;
+  --on-button: #2e1f3b;
+  --tint: #4a2f42;
+  background-color: var(--deep);
+  color: var(--ink);
+}
+[data-theme="dark"] .deep {
+  --raised: #24182f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sheet: var(--sheet);
+  --color-raised: var(--raised);
+  --color-deep: var(--deep);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-tint: var(--tint);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --radius-card: var(--card);
+  --shadow-soft: var(--shadow);
+  --ease-soft: var(--ease);
+}

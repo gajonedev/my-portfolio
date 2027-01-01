@@ -1,11 +1,12 @@
 {
-  "name": "Néhémie Gandonou",
-  "short_name": "NG Dev",
-  "description": "Développeur web & mobile basé à Cotonou, Bénin. Sites vitrines, e-commerce, SaaS et applications mobiles.",
+  "name": "gajone, Néhémie Gandonou",
+  "short_name": "gajone",
+  "description": "Développeur de logiciels à Cotonou, Bénin. Plateformes web, outils de gestion et applications mobiles, conçus et développés de bout en bout.",
+  "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050507",
-  "theme_color": "#050507",
+  "background_color": "#efebf5",
+  "theme_color": "#efebf5",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -16,6 +17,12 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

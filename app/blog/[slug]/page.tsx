@@ -1,17 +1,15 @@
-import { serializeJsonLd } from "@/lib/seo";
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import Container from "../../components/Container";
+import { notFound } from "next/navigation";
 import PageHeader from "../../components/PageHeader";
-import SectionWrapper from "../../components/layout/SectionWrapper";
+import { PostRow } from "../../components/ui/BlogList";
+import { MoreLink } from "../../components/ui/Button";
 import FinalCta from "../../components/ui/FinalCta";
 import SectionHeading from "../../components/ui/SectionHeading";
 import TableOfContents from "../../components/ui/TableOfContents";
-import { getPostBySlug, getAllSlugs, getAllPosts } from "@/lib/blog";
-import { ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { siteConfig } from "@/data";
+import { getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/blog";
+import { serializeJsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -113,7 +111,6 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <PageHeader
-        kicker={post.category}
         title={post.title}
         description={post.summary}
         breadcrumbs={[
@@ -122,137 +119,83 @@ export default async function BlogPostPage({ params }: Props) {
           { label: post.category },
         ]}
       >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-foreground-muted text-sm">
-          <span className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2 text-soft">
+          <span className="flex items-center gap-3 text-ink">
             <Image
               src="/portrait.webp"
               alt=""
-              width={40}
-              height={40}
-              className="border border-ink/15 rounded-full w-10 h-10 object-cover object-top"
+              width={96}
+              height={144}
+              className="rounded-full w-11 h-11 object-cover object-[50%_12%]"
             />
-            <span className="font-medium text-foreground">{post.author}</span>
+            {post.author}
           </span>
-          <span className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4" aria-hidden="true" />
-            {formattedDate}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4" aria-hidden="true" />
-            {post.readTime} de lecture
-          </span>
+          <time dateTime={post.date}>{formattedDate}</time>
+          <span>{post.readTime} de lecture</span>
         </div>
       </PageHeader>
 
-      <SectionWrapper className="py-14 md:py-20">
-        <Container className="gap-12 grid lg:grid-cols-[minmax(0,1fr)_17rem]">
-          <article
-            className="prose-blog"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+      <section className="leaf leaf-sheet">
+        <div className="items-start gap-14 lg:gap-24 grid lg:grid-cols-[minmax(0,44rem)_minmax(0,18rem)] lg:justify-between wrap">
+          <article className="min-w-0 prose" dangerouslySetInnerHTML={{ __html: post.content }} />
 
-          <aside className="flex flex-col gap-4 lg:top-28 lg:sticky lg:self-start">
-            <div className="hidden lg:block">
+          <aside className="gap-10 grid lg:top-28 lg:sticky">
+            <div className="max-lg:hidden">
               <TableOfContents headings={post.headings} />
             </div>
-            <div className="p-6 card">
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/portrait.webp"
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="border border-ink/15 rounded-full w-12 h-12 object-cover object-top shrink-0"
-                />
-                <div className="min-w-0">
-                  <p className="font-semibold text-foreground">{post.author}</p>
-                  <p className="text-foreground-muted text-xs">
-                    {siteConfig.title}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-4 text-foreground-muted text-sm leading-relaxed">
-                {siteConfig.description}
+            <div className="gap-3 grid pt-6 border-t">
+              <p className="t-4">Partager</p>
+              <p className="flex gap-6">
+                <a
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`${siteConfig.url}/blog/${slug}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-link"
+                >
+                  X
+                </a>
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${siteConfig.url}/blog/${slug}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-link"
+                >
+                  LinkedIn
+                </a>
               </p>
             </div>
             {post.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 p-6 card">
+              <ul className="flex flex-wrap gap-2">
                 {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 border border-ink/10 rounded-full text-foreground-muted text-xs"
-                  >
-                    #{tag}
-                  </span>
+                  <li key={tag} className="tag">
+                    {tag}
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-            <div className="flex items-center gap-2 p-4 text-sm card">
-              <span className="text-foreground-muted">Partager :</span>
-              <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`${siteConfig.url}/blog/${slug}`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-foreground hover:text-primary transition-colors"
-              >
-                X
-              </a>
-              <span className="text-foreground-subtle">·</span>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${siteConfig.url}/blog/${slug}`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-foreground hover:text-primary transition-colors"
-              >
-                LinkedIn
-              </a>
-            </div>
           </aside>
-        </Container>
-      </SectionWrapper>
+        </div>
+      </section>
 
       {relatedPosts.length > 0 && (
-        <SectionWrapper className="py-20 md:py-24">
-          <Container className="flex flex-col gap-12">
-            <div className="flex flex-wrap justify-between items-end gap-6">
-              <SectionHeading kicker="À lire ensuite" title="Articles similaires" />
-              <Link href="/blog" className="pill-ghost" data-anim="fade">
-                <span className="pill-ghost-label">Tous les articles</span>
-                <ArrowUpRight aria-hidden="true" className="w-4 h-4 pill-ghost-arrow" />
-              </Link>
-            </div>
-            <ul className="line-list">
+        <section className="leaf">
+          <div className="gap-10 grid wrap">
+            <SectionHeading
+              title="À lire ensuite"
+              action={<MoreLink href="/blog">Tous les articles</MoreLink>}
+            />
+            <ul className="posts">
               {relatedPosts.map((related) => (
-                <li key={related.slug} className="post-row line-item" data-anim="fade">
-                  <span className="post-row-date">{related.readTime}</span>
-                  <div className="flex flex-col gap-2 min-w-0">
-                    <h3 className="line-item-title">
-                      <Link href={`/blog/${related.slug}`} className="line-item-link">
-                        {related.title}
-                      </Link>
-                    </h3>
-                    <p className="max-w-2xl text-foreground-muted text-sm line-clamp-2 leading-relaxed">
-                      {related.summary}
-                    </p>
-                  </div>
-                  <span className="post-row-meta">
-                    <span className="text-primary">{related.category}</span>
-                  </span>
-                  <span aria-hidden="true" className="line-item-arrow">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </li>
+                <PostRow key={related.slug} post={related} />
               ))}
             </ul>
-          </Container>
-        </SectionWrapper>
+          </div>
+        </section>
       )}
 
       <FinalCta
-        variant={relatedPosts.length > 0 ? "light" : "dark"}
-        kicker="Votre projet"
-        title="Vous avez un projet en tête ?"
-        text="Dites-moi ce que vous aimeriez construire et les questions que vous vous posez. Nous regarderons ensemble par où commencer."
+        title="Vous préparez un projet ?"
+        text="Dites-moi ce que vous aimeriez développer et les questions que vous vous posez. Nous regarderons ensemble par où commencer."
       />
     </>
   );

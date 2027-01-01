@@ -52,7 +52,7 @@ export const remoteCountries = [
   "Togo",
   "Niger",
   "Burkina Faso",
-  "Côte d'Ivoire",
+  "Côte d’Ivoire",
 ];
 
 export const geoData = {
@@ -72,30 +72,30 @@ export interface BeninFaqItem {
 
 export const beninFaq: BeninFaqItem[] = [
   {
-    question: "Combien coûte un site web ou une application au Bénin ?",
+    question: "Combien coûte un site web ou une application au Bénin ?",
     answer:
-      "Un logiciel web démarre à 650 000 FCFA et une application mobile à 900 000 FCFA. Pour un site de présentation, mes tarifs commencent à 170 000 FCFA. Consultez la page Tarifs pour les fourchettes ; je vous prépare un devis après avoir discuté de votre besoin.",
+      "Un logiciel web démarre à 650 000 FCFA et une application mobile à 900 000 FCFA. Pour un site de présentation, mes tarifs commencent à 170 000 FCFA. Consultez la page Tarifs pour les fourchettes ; je vous prépare un devis après avoir discuté de votre besoin.",
   },
   {
-    question: "En combien de temps mon projet est-il livré ?",
+    question: "En combien de temps mon projet est-il livré ?",
     answer:
       "Nous fixons le calendrier selon les fonctions à développer, les données à reprendre et les contenus disponibles. Je vous explique les étapes et les éléments dont j’ai besoin avant de commencer.",
   },
   {
     question:
-      "Intégrez-vous le paiement Mobile Money (MTN MoMo, Moov, FedaPay, Kkiapay) ?",
+      "Intégrez-vous le paiement Mobile Money (MTN MoMo, Moov, FedaPay, Kkiapay) ?",
     answer:
       "Oui. Je regarde avec vous les moyens utilisés par vos clients et les services disponibles pour votre compte. Nous retenons un prestataire, puis je connecte le paiement et sa confirmation à votre application.",
   },
   {
-    question: "Travaillez-vous en dehors de Cotonou et à distance ?",
+    question: "Travaillez-vous en dehors de Cotonou et à distance ?",
     answer:
       "Oui. Je travaille depuis Cotonou et je peux vous accompagner à distance au Bénin et à l’international. Nous convenons des échanges, des démonstrations et des éventuelles rencontres.",
   },
   {
-    question: "Le site et le code m'appartiennent-ils ?",
+    question: "Le site et le code m’appartiennent-ils ?",
     answer:
-      "Je vous remets le code développé pour vous, les données et les accès prévus au devis. Les outils externes conservent leurs licences et leurs conditions ; je vous indique ceux utilisés par votre application.",
+      "Je vous remets le code développé pour vous, les données et les accès prévus au devis. Les outils externes conservent leurs licences et leurs conditions ; je vous indique ceux utilisés par votre application.",
   },
 ];
 
@@ -110,7 +110,7 @@ export const seoKeywords = [
   "développeur Next.js Afrique",
   "création site web Bénin",
   "e-commerce Cotonou",
-  "SaaS Afrique de l'Ouest",
+  "SaaS Afrique de l’Ouest",
   "freelance Cotonou",
   "développeur Porto-Novo",
   "développeur Parakou",

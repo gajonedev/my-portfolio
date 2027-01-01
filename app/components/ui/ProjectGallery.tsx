@@ -1,15 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import type { ProjectImage } from "@/data/projects";
 
-const NAV_BUTTON =
-  "flex justify-center items-center bg-black/60 hover:bg-primary-fill backdrop-blur border border-white/15 rounded-full w-10 h-10 text-white transition-colors";
-
-// Case-study gallery: a browser-framed stage, a thumbnail strip and a
-// full-screen viewer built on the native <dialog> (focus trap + Esc for free).
+// Screenshots of a project: one in large, the others below, and a full-screen
+// viewer built on the native <dialog> (focus trap and Escape for free).
 export default function ProjectGallery({
   images,
   name,
@@ -47,103 +44,62 @@ export default function ProjectGallery({
     if (event.key === "ArrowLeft") go(active - 1);
     if (event.key === "ArrowRight") go(active + 1);
   };
-  const onTouchEnd = (event: React.TouchEvent) => {
-    if (touchX.current === null) return;
-    const delta = event.changedTouches[0].clientX - touchX.current;
-    if (Math.abs(delta) > 40) go(active + (delta < 0 ? 1 : -1));
-    touchX.current = null;
+  const swipe = {
+    onTouchStart: (event: TouchEvent) => {
+      touchX.current = event.touches[0].clientX;
+    },
+    onTouchEnd: (event: TouchEvent) => {
+      if (touchX.current === null) return;
+      const delta = event.changedTouches[0].clientX - touchX.current;
+      if (Math.abs(delta) > 40) go(active + (delta < 0 ? 1 : -1));
+      touchX.current = null;
+    },
   };
   const open = () => {
     dialog.current?.showModal();
     document.body.style.overflow = "hidden";
   };
+  const arrows = count > 1 && (
+    <div className="flex items-center gap-1">
+      <button type="button" onClick={() => go(active - 1)} aria-label="Capture précédente" className="round-button">
+        <ArrowLeft className="w-5 h-5" strokeWidth={1.7} />
+      </button>
+      <span className="min-w-14 tabular-nums text-center">
+        {active + 1} / {count}
+      </span>
+      <button type="button" onClick={() => go(active + 1)} aria-label="Capture suivante" className="round-button">
+        <ArrowRight className="w-5 h-5" strokeWidth={1.7} />
+      </button>
+    </div>
+  );
 
   return (
-    <section
-      aria-label={`Captures de ${name}`}
-      aria-roledescription="galerie"
-      onKeyDown={onKey}
-      className="gap-4 grid grid-cols-1 w-full min-w-0"
-    >
-      {/* Stage */}
-      <div className="group bg-background-soft shadow-[0_40px_120px_-30px_var(--shadow)] border border-ink/10 rounded-[1.5rem] overflow-hidden">
-        <div className="flex items-center gap-3 bg-card px-4 py-2.5 border-ink/[0.07] border-b">
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className="bg-primary shadow-[0_0_8px_var(--primary)] rounded-full w-2.5 h-2.5" />
-            <span className="bg-ink/20 rounded-full w-2.5 h-2.5" />
-            <span className="bg-ink/20 rounded-full w-2.5 h-2.5" />
-          </span>
-          <span className="flex-1 bg-ink/[0.03] px-3 py-1 border border-ink/[0.07] rounded-full font-mono text-[0.7rem] text-foreground-subtle text-center truncate">
-            {name}
-          </span>
-          <span className="text-foreground-muted text-xs tabular-nums">
-            {active + 1} / {count}
-          </span>
-        </div>
+    <section aria-label={`Captures de ${name}`} onKeyDown={onKey} className="gallery">
+      <button type="button" onClick={open} aria-label={`Agrandir : ${label}`} className="gallery-main" {...swipe}>
+        <Image
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          width={1920}
+          height={1080}
+          priority={active === 0}
+          sizes="(min-width: 90rem) 80rem, 92vw"
+          className="gallery-shot"
+        />
+        <span aria-hidden="true" className="gallery-zoom">
+          <Maximize2 className="w-5 h-5" strokeWidth={1.7} />
+        </span>
+      </button>
 
-        <div
-          className="relative bg-background-muted aspect-video"
-          onTouchStart={(event) => {
-            touchX.current = event.touches[0].clientX;
-          }}
-          onTouchEnd={onTouchEnd}
-        >
-          <button
-            type="button"
-            onClick={open}
-            aria-label={`Agrandir : ${label}`}
-            className="absolute inset-0 cursor-zoom-in"
-          >
-            <Image
-              key={current.src}
-              src={current.src}
-              alt={current.alt}
-              fill
-              priority={active === 0}
-              sizes="(max-width: 1024px) 100vw, 1100px"
-              className="object-cover object-top gallery-fade"
-            />
-          </button>
-
-          <span className="top-3 right-3 absolute flex justify-center items-center bg-black/60 opacity-0 group-hover:opacity-100 backdrop-blur border border-white/15 rounded-full w-9 h-9 text-white transition-opacity pointer-events-none">
-            <Maximize2 className="w-4 h-4" aria-hidden="true" />
-          </span>
-
-          {count > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={() => go(active - 1)}
-                aria-label="Capture précédente"
-                className={`top-1/2 left-3 absolute -translate-y-1/2 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 ${NAV_BUTTON}`}
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => go(active + 1)}
-                aria-label="Capture suivante"
-                className={`top-1/2 right-3 absolute -translate-y-1/2 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 ${NAV_BUTTON}`}
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </>
-          )}
-        </div>
+      <div className="flex flex-wrap justify-between items-center gap-x-8 gap-y-2">
+        <p aria-live="polite" className="text-soft">
+          {label}
+        </p>
+        {arrows}
       </div>
 
-      <p aria-live="polite" className="text-foreground-muted text-sm">
-        {label}
-      </p>
-
-      {/* Thumbnails */}
       {count > 1 && (
-        <div
-          ref={thumbs}
-          className="flex gap-3 pb-2 min-w-0 overflow-x-auto snap-x"
-          role="group"
-          aria-label="Choisir une capture"
-        >
+        <div ref={thumbs} role="group" aria-label="Choisir une capture" className="gallery-strip">
           {shots.map((shot, index) => (
             <button
               key={shot.src}
@@ -151,25 +107,13 @@ export default function ProjectGallery({
               onClick={() => go(index)}
               aria-label={`Capture ${index + 1} : ${shot.alt}`}
               aria-current={index === active ? "true" : undefined}
-              className={`relative shrink-0 w-32 sm:w-40 aspect-video rounded-lg overflow-hidden border-2 snap-start transition ${
-                index === active
-                  ? "border-primary opacity-100"
-                  : "border-transparent opacity-55 hover:opacity-100"
-              }`}
             >
-              <Image
-                src={shot.src}
-                alt=""
-                fill
-                sizes="160px"
-                className="object-cover object-top"
-              />
+              <Image src={shot.src} alt="" width={320} height={180} sizes="176px" />
             </button>
           ))}
         </div>
       )}
 
-      {/* Full-screen viewer */}
       <dialog
         ref={dialog}
         aria-label={`Captures de ${name}, plein écran`}
@@ -179,84 +123,26 @@ export default function ProjectGallery({
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
-        className="bg-transparent m-0 p-4 sm:p-8 w-screen max-w-none h-dvh max-h-none text-white gallery-lightbox"
+        className="viewer deep"
       >
-        <div className="flex flex-col gap-4 mx-auto max-w-7xl h-full">
+        <div className="viewer-inner">
           <div className="flex justify-between items-center gap-4">
-            <p className="text-sm truncate">
-              <span className="font-semibold">{name}</span>
-              <span className="text-white/60"> · {label}</span>
-            </p>
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="text-white/60 text-sm tabular-nums">
-                {active + 1} / {count}
-              </span>
-              <button
-                type="button"
-                onClick={() => dialog.current?.close()}
-                aria-label="Fermer"
-                className={NAV_BUTTON}
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+            <p className="min-w-0 truncate">{label}</p>
+            <button type="button" onClick={() => dialog.current?.close()} aria-label="Fermer" className="round-button">
+              <X className="w-6 h-6" strokeWidth={1.7} />
+            </button>
           </div>
-          <div className="relative flex-1 min-h-0">
+          <div className="relative flex-1 min-h-0" {...swipe}>
             <Image
               key={current.src}
               src={current.src}
               alt={current.alt}
               fill
               sizes="100vw"
-              className="object-contain gallery-fade"
+              className="object-contain gallery-shot"
             />
-            {count > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => go(active - 1)}
-                  aria-label="Capture précédente"
-                  className={`top-1/2 left-0 absolute -translate-y-1/2 ${NAV_BUTTON}`}
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => go(active + 1)}
-                  aria-label="Capture suivante"
-                  className={`top-1/2 right-0 absolute -translate-y-1/2 ${NAV_BUTTON}`}
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </>
-            )}
           </div>
-          {count > 1 && (
-            <div className="flex justify-center gap-2 overflow-x-auto shrink-0">
-              {shots.map((shot, index) => (
-                <button
-                  key={shot.src}
-                  type="button"
-                  onClick={() => go(index)}
-                  aria-label={`Capture ${index + 1} : ${shot.alt}`}
-                  aria-current={index === active ? "true" : undefined}
-                  className={`relative shrink-0 w-20 sm:w-24 aspect-video rounded-md overflow-hidden border-2 transition ${
-                    index === active
-                      ? "border-primary opacity-100"
-                      : "border-transparent opacity-45 hover:opacity-100"
-                  }`}
-                >
-                  <Image
-                    src={shot.src}
-                    alt=""
-                    fill
-                    sizes="96px"
-                    className="object-cover object-top"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="flex justify-center">{arrows}</div>
         </div>
       </dialog>
     </section>

@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import Container from "../components/Container";
 import PageHeader from "../components/PageHeader";
-import SectionWrapper from "../components/layout/SectionWrapper";
 import BlogList from "../components/ui/BlogList";
 import FinalCta from "../components/ui/FinalCta";
-import { getAllPosts } from "@/lib/blog";
 import { siteConfig } from "@/data";
+import { getAllPosts } from "@/lib/blog";
 
 const url = `${siteConfig.url}/blog`;
 
 export const metadata: Metadata = {
   title: "Blog | Web, Mobile & activités en ligne au Bénin",
   description:
-    "Conseils concrets sur le web, le mobile, le paiement Mobile Money et le digital pour les entreprises au Bénin et en Afrique de l'Ouest.",
+    "Conseils concrets sur le web, le mobile, le paiement Mobile Money et le digital pour les entreprises au Bénin et en Afrique de l’Ouest.",
   alternates: { canonical: url },
   openGraph: {
     title: "Blog | Conseils web et mobile au Bénin",
@@ -24,24 +22,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BlogPage() {
+export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
     <>
       <PageHeader
-        kicker="Blog"
-        title="Mes notes et conseils"
-        description="Je partage mes conseils pour préparer votre projet, choisir une solution et comprendre ce que vous financez."
+        title="Notes et conseils"
+        description="Pour préparer votre projet, choisir une solution et comprendre ce que vous financez."
+        piece="blog"
       />
-      <SectionWrapper variant="light" className="py-16 md:py-24">
-        <Container>
+      <section className="leaf leaf-sheet">
+        <div className="wrap">
           <BlogList posts={posts} />
-        </Container>
-      </SectionWrapper>
+        </div>
+      </section>
       <FinalCta
-        title="Une question sur votre projet ?"
-        text="Vous voulez appliquer ces conseils à votre projet ? Parlons de votre situation."
+        title="Et dans votre situation ?"
+        text="Vous voulez appliquer ces conseils à votre projet ? Parlons-en."
       />
     </>
   );

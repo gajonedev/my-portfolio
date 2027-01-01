@@ -59,6 +59,6 @@ export function whatsappMessage(path: string, service?: string) {
     (item) => item.value === (service || serviceFromPath(path)),
   );
   return selected
-    ? `Bonjour Néhémie, j'aimerais discuter d'un projet : ${selected.label.toLowerCase()}. Voici mon besoin :`
-    : "Bonjour Néhémie, j'ai un projet de plateforme web ou d'application mobile. Voici mon besoin :";
+    ? `Bonjour Néhémie, j’aimerais discuter d’un projet : ${selected.label.toLowerCase()}. Voici mon besoin :`
+    : "Bonjour Néhémie, j’ai un projet de plateforme web ou d’application mobile. Voici mon besoin :";
 }

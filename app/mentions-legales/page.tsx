@@ -5,13 +5,12 @@ import LegalDocument, { LegalFacts } from "../components/ui/LegalDocument";
 
 export const metadata: Metadata = { title: "Mentions légales", alternates: { canonical: `${siteConfig.url}/mentions-legales` } };
 
-export default async function MentionsLegalesPage() {
+export default function MentionsLegalesPage() {
   return (
     <>
       <PageHeader
-        kicker="Informations légales"
         title="Mentions légales"
-        description="Informations légales concernant ce site."
+        description="Qui publie ce site, et qui l’héberge."
       />
       <LegalDocument
         sections={[
@@ -22,7 +21,7 @@ export default async function MentionsLegalesPage() {
               <LegalFacts
                 items={[
                   ["Nom", "Néhémie Gandonou"],
-                  ["Statut", "Développeur web indépendant"],
+                  ["Statut", "Développeur de logiciels indépendant"],
                   ["Adresse", "Cotonou, Bénin"],
                   [
                     "Email",

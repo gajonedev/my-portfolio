@@ -1,19 +1,19 @@
-import { serializeJsonLd } from "@/lib/seo";
-import Link from "next/link";
-import Container from "../Container";
-import SectionWrapper from "../layout/SectionWrapper";
-import FaqList from "../ui/FaqList";
-import FinalCta from "../ui/FinalCta";
-import PageHeader from "../PageHeader";
-import TechBadge from "../ui/TechBadge";
-import { getIcon, CheckCircle } from "@/lib/icons";
 import {
+  contactInfo,
   getProjectBySlug,
   getServicePageBySlug,
   siteConfig,
-  contactInfo,
   type Expertise,
 } from "@/data";
+import { contactHref } from "@/lib/acquisition";
+import { serializeJsonLd } from "@/lib/seo";
+import PageHeader from "../PageHeader";
+import Button, { MoreLink } from "../ui/Button";
+import FaqList from "../ui/FaqList";
+import FinalCta from "../ui/FinalCta";
+import ProjectTile from "../ui/ProjectTile";
+import Rows from "../ui/Rows";
+import SectionHeading from "../ui/SectionHeading";
 
 export default function ExpertiseLanding({
   expertise,
@@ -42,7 +42,7 @@ export default function ExpertiseLanding({
         areaServed: [
           { "@type": "Country", name: "Bénin" },
           { "@type": "Country", name: "Togo" },
-          { "@type": "Country", name: "Côte d'Ivoire" },
+          { "@type": "Country", name: "Côte d’Ivoire" },
         ],
         availableChannel: {
           "@type": "ServiceChannel",
@@ -91,145 +91,84 @@ export default function ExpertiseLanding({
       />
 
       <PageHeader
-        kicker="Expertise"
         title={expertise.title}
         description={expertise.heroDescription}
-        breadcrumbs={[
-          { label: "Accueil", href: "/" },
-          { label: expertise.title },
-        ]}
-      />
+        breadcrumbs={[{ label: "Accueil", href: "/" }, { label: expertise.title }]}
+        piece="expertise"
+      >
+        <div className="mt-2">
+          <Button href={contactHref(expertise.relatedServiceSlug, `/${expertise.slug}`)}>
+            Parler de mon projet
+          </Button>
+        </div>
+      </PageHeader>
 
-      <SectionWrapper variant="light" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* Introduction */}
-          <section className="max-w-3xl">
-            <h2 className="ed-h2">
+      <section className="leaf leaf-sheet">
+        <div className="gap-20 md:gap-28 grid wrap">
+          <div className="items-start gap-12 lg:gap-24 grid lg:grid-cols-[1fr_1.35fr]">
+            <h2 data-reveal className="t-2">
               Comment j’utilise {expertise.techName} pour votre projet
             </h2>
-            {expertise.intro.map((paragraph) => (
-              <p
-                key={paragraph.slice(0, 40)}
-                className="mt-4 text-foreground-muted leading-relaxed"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </section>
-
-          {/* Points forts */}
-          <section>
-            <h2 className="mb-8 ed-h2">
-              Ce que {expertise.techName} apporte à votre projet
-            </h2>
-            <div className="gap-4 grid md:grid-cols-2">
-              {expertise.strengths.map((strength) => {
-                const Icon = getIcon(strength.iconName);
-                return (
-                  <div
-                    key={strength.title}
-                    className="flex gap-4 p-5 card"
-                  >
-                    <div className="line-item-icon shrink-0">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground">
-                        {strength.title}
-                      </h3>
-                      <p className="mt-1 text-foreground-muted text-sm">
-                        {strength.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-        </Container>
-      </SectionWrapper>
-
-      <SectionWrapper variant="dark" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* Cas d'usage */}
-          <section className="p-8 card">
-            <h2 className="mb-8 ed-h2">
-              Ce que je construis avec {expertise.techName}
-            </h2>
-            <div className="gap-3 grid md:grid-cols-2">
-              {expertise.useCases.map((useCase) => (
-                <div key={useCase} className="flex items-start gap-3">
-                  <CheckCircle className="mt-0.5 w-5 h-5 text-primary shrink-0" />
-                  <p className="text-foreground-muted text-sm">{useCase}</p>
-                </div>
+            <div data-reveal className="prose">
+              {expertise.intro.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
               ))}
             </div>
-          </section>
+          </div>
+          <div className="gap-10 grid">
+            <SectionHeading title={`Ce que ${expertise.techName} apporte à votre projet`} />
+            <Rows items={expertise.strengths} />
+          </div>
+        </div>
+      </section>
 
-          {/* Projets liés */}
-          {relatedProjects.length > 0 && (
-            <section>
-              <h2 className="mb-8 ed-h2">
-                Projets réalisés avec {expertise.techName}
-              </h2>
-              <div className="gap-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-                {relatedProjects.map((project) => (
-                  <Link
-                    key={project.slug}
-                    href={`/projects/${project.slug}`}
-                    className="group p-5 card-interactive"
-                  >
-                    <p className="font-medium text-foreground group-hover:text-primary transition">
-                      {project.name}
-                    </p>
-                    <p className="mt-1 text-foreground-muted text-xs">
-                      {project.sector}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mt-3">
-                      {project.tech.slice(0, 3).map((t) => (
-                        <TechBadge key={t}>{t}</TechBadge>
-                      ))}
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
+      <section className="leaf deep">
+        <div className="gap-12 lg:gap-24 grid lg:grid-cols-[1fr_1.35fr] wrap">
+          <h2 data-reveal className="t-2">
+            Ce que je développe avec {expertise.techName}
+          </h2>
+          <ul data-reveal className="text-[1.1rem] dots">
+            {expertise.useCases.map((useCase) => (
+              <li key={useCase}>{useCase}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        </Container>
-      </SectionWrapper>
+      {relatedProjects.length > 0 && (
+        <section className="leaf leaf-sheet">
+          <div className="gap-12 md:gap-16 grid wrap">
+            <SectionHeading
+              title={`Projets réalisés avec ${expertise.techName}`}
+              action={<MoreLink href="/projects">Tous les projets</MoreLink>}
+            />
+            <div className="gap-x-10 gap-y-14 grid md:grid-cols-2">
+              {relatedProjects.map((project) => (
+                <ProjectTile key={project.slug} project={project} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-      <SectionWrapper variant="light" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* FAQ */}
-          <section>
-            <h2 className="mb-8 ed-h2">
-              Questions fréquentes
-            </h2>
-            <FaqList items={expertise.faq} />
+      <section className="leaf">
+        <div className="items-start gap-10 lg:gap-24 grid lg:grid-cols-[1fr_1.6fr] wrap">
+          <div data-reveal className="justify-items-start gap-6 grid lg:top-32 lg:sticky">
+            <h2 className="t-2">Vos questions</h2>
             {relatedService && (
-              <p className="mt-4 text-foreground-muted text-sm">
-                En savoir plus sur le service associé :{" "}
-                <Link
-                  href={`/services/${relatedService.slug}`}
-                  className="text-primary underline underline-offset-2 decoration-primary/50 hover:decoration-primary"
-                >
-                  {relatedService.title.toLowerCase()}
-                </Link>
-                .
-              </p>
+              <MoreLink href={`/services/${relatedService.slug}`}>
+                {relatedService.shortTitle} : voir le service
+              </MoreLink>
             )}
-          </section>
-
-        </Container>
-      </SectionWrapper>
+          </div>
+          <FaqList items={expertise.faq} />
+        </div>
+      </section>
 
       <FinalCta
         title={`Un projet ${expertise.techName} ?`}
-        text="Expliquez-moi ce que votre application doit faire, ou ce qui bloque aujourd’hui."
-        whatsappLabel="Discuter de mon projet"
-        whatsappMessage={`Bonjour Néhémie, j'ai un projet ${expertise.techName} et j'aimerais en discuter avec vous.`}
+        text="Expliquez-moi ce que votre application doit permettre de faire, ou ce qui bloque aujourd’hui."
+        whatsappMessage={`Bonjour Néhémie, j’ai un projet ${expertise.techName} et j’aimerais en discuter avec vous.`}
         secondary={{ href: "/tarifs", label: "Voir les tarifs" }}
       />
     </>

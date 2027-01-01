@@ -1,17 +1,17 @@
 <div align="center">
 
-# Portfolio — Néhémie Gandonou (Gajone Dev)
+# gajone, le portfolio de Néhémie Gandonou
 
-**Développeur Web & Mobile — de l'idée au produit.**
+**Des logiciels conçus et développés de bout en bout.**
 
-Mon portfolio personnel : je suis Néhémie Gandonou, développeur freelance basé à
-Cotonou, Bénin. Un site pensé pour la performance, l'élégance et la conversion.
+Mon site : je suis Néhémie Gandonou, développeur de logiciels
+indépendant, web et mobile, à Cotonou, au Bénin.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![WebGL 2](https://img.shields.io/badge/WebGL-2-2E1F3B)](#-la-maquette-3d)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](#-licence)
 
 [**🌐 Site en ligne →**](https://gajone.dev)
@@ -24,41 +24,36 @@ Cotonou, Bénin. Un site pensé pour la performance, l'élégance et la conversi
 
 ## ✨ Aperçu
 
-Mon site vitrine de développeur fullstack web & mobile. J'ai mis l'accent sur une
-**direction artistique soignée** (thème « Neon Dark », accent corail), des
-**micro-interactions travaillées** (border-beam, spotlight cards, parallax au
-curseur) et une **performance mesurée** (animations d'entrée pilotées en CSS pour
-ne pas bloquer le LCP, blur retiré des grands éléments animés).
+Le site raconte un logiciel comme un architecte présente un bâtiment :
+avec une **maquette**. Une route la traverse, des écrans au moteur, des données à
+l'ouverture au public, et une bille suit la lecture. Cette bille est le point du logo.
 
-Le site est entièrement en **français** (`fr_BJ`) et inclut un blog, des pages
-légales, une page SEO dédiée et un formulaire de contact sécurisé.
+Couleurs du logo : aubergine `#2E1F3B`, abricot `#F09A76`, lilas pâle `#EFEBF5`, blanc.
+Titres en Marcellus, textes en Figtree (licence OFL, fichiers dans `app/fonts/`).
+
+Le contenu est en **français** (`fr_BJ`).
 
 ---
 
 ## 🚀 Fonctionnalités
 
-- **Next.js 16 App Router** — React Server Components, Server Actions, rendu statique.
-- **Thèmes sombre et clair** : un seul jeu de variables CSS sémantiques, avec
-  deux valeurs (`:root` et `:root[data-theme="light"]` dans `app/globals.css`).
-  Le sombre est le thème par défaut. Le choix est gardé dans `localStorage` et
-  appliqué avant le premier affichage (`lib/theme.ts`). Le nouveau thème s'ouvre
-  en cercle depuis le bouton du header.
-- **Animations signature**
-  - _Hero_ : titre visible dès le premier rendu, border-beam à double trace autour du portrait.
-  - _Spotlight cards_ : glow qui suit le curseur avec **parallax** (cœur rapide,
-    halo lent) et corner-light alternée — implémenté en `requestAnimationFrame`
-    pour éviter un bug de repaint Firefox.
-  - _Aurora_ + dot pattern en fond de hero.
-  - _Galeries de projets_ avec captures ou placeholders, navigation manuelle et balayage tactile.
-  - _Témoignages_ statiques : avis client en premier, collaborateurs dans un bloc dépliable.
-- **Formulaire de contact sécurisé** — `react-hook-form` + `zod`, envoi par e-mail
+- **Next.js 16 App Router** : React Server Components, Server Actions, rendu statique.
+- **Thèmes clair et sombre** : un seul jeu de variables CSS (`app/styles/tokens.css`),
+  avec deux valeurs. Le clair est le thème par défaut. Le choix est gardé dans
+  `localStorage` et appliqué avant le premier affichage (`lib/theme.ts`).
+- **Entrée animée**, une fois par session : le point du logo trace le G, puis tombe
+  sur la route (`lib/intro.ts`).
+- **Maquette 3D** sur l'accueil, en WebGL 2 sans bibliothèque ([détails](#-la-maquette-3d)).
+  Des images fixes la remplacent sans carte graphique, en économie de données ou
+  quand le visiteur a demandé moins d'animations.
+- **Formulaire de contact sécurisé** : `react-hook-form` + `zod`, envoi par e-mail
   via **Resend**, et anti-bot multi-couches : honeypot, time-trap, rate-limit par IP,
   et **Cloudflare Turnstile** (vérification serveur _fail-closed_).
-- **Blog en Markdown** — contenu dans `content/blog/`, parsé avec `gray-matter` + `remark`.
-- **SEO** — métadonnées par page, `sitemap.xml`, OpenGraph image, page d'atterrissage
+- **Blog en Markdown** : contenu dans `content/blog/`, parsé avec `gray-matter` + `remark`.
+- **SEO** : métadonnées par page, `sitemap.xml`, OpenGraph image, page d'atterrissage
   dédiée (`/developpeur-web-benin`).
-- **Analytics** — Vercel Analytics + Speed Insights ; événements `whatsapp_click`, `contact_click`, `contact_success` sans contenu personnel du formulaire.
-- **Accessibilité & confort** — respect de `prefers-reduced-motion`.
+- **Analytics** : Vercel Analytics + Speed Insights ; événements `whatsapp_click`, `contact_click`, `contact_success` sans contenu personnel du formulaire.
+- **Accessibilité** : navigation au clavier, contrastes AA, respect de `prefers-reduced-motion`.
 
 ---
 
@@ -69,7 +64,7 @@ légales, une page SEO dédiée et un formulaire de contact sécurisé.
 | Framework      | [Next.js 16](https://nextjs.org) (App Router), [React 19](https://react.dev)                             |
 | Langage        | [TypeScript 5](https://www.typescriptlang.org)                                                           |
 | Styles         | [Tailwind CSS 4](https://tailwindcss.com) (`@theme`, tokens CSS)                                         |
-| Animations     | [Framer Motion 12](https://www.framer.com/motion/) + keyframes CSS                                       |
+| Animations     | CSS, View Transitions et WebGL 2, sans bibliothèque                                                      |
 | Formulaires    | [react-hook-form](https://react-hook-form.com) + [Zod](https://zod.dev)                                  |
 | E-mail         | [Resend](https://resend.com)                                                                             |
 | Anti-bot       | [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/)                                   |
@@ -93,18 +88,20 @@ légales, une page SEO dédiée et un formulaire de contact sécurisé.
 │   ├── politique-confidentialite/
 │   ├── projects/               # Projets réalisés
 │   ├── services/               # Offres de service
-│   ├── components/
-│   │   ├── sections/           # Sections de page (Hero…)
-│   │   ├── ui/                 # Composants UI (SpotlightCard, GlowButton, ContactForm…)
-│   │   └── layout/             # Header / Footer
-│   ├── globals.css             # Tokens, thèmes, effets signature
+│   ├── components/             # En-tête, pied de page, composants de page
+│   │   ├── home/               # Entrée, maquette, récit, projets, services de l'accueil
+│   │   ├── landings/           # Pages villes et expertises
+│   │   └── ui/                 # Boutons, listes, FAQ, galerie, formulaire…
+│   ├── styles/                 # Variables, bases, boutons, en-tête, pages, articles
+│   ├── home.css                # Styles propres à l'accueil
 │   ├── layout.tsx              # Layout racine + métadonnées
-│   ├── opengraph-image.png     # Image OpenGraph
+│   ├── opengraph-image.png     # Image de partage
 │   └── sitemap.ts              # Génération du sitemap
 ├── content/blog/               # Articles de blog (Markdown)
 ├── data/                       # Source de vérité unique (projets, services, skills, SEO…)
-├── lib/                        # Helpers (animations, blog, schéma de contact, icônes)
-├── public/                     # Assets statiques (portrait, etc.)
+├── lib/                        # Thème, entrée, maquette, blog, schéma de contact
+├── public/                     # Logos, maquette calculée, captures, portrait
+├── scripts/maquette/           # Calcul de la maquette 3D
 └── next.config.ts
 ```
 
@@ -157,6 +154,7 @@ pnpm dev      # serveur de développement → http://localhost:3000
 pnpm build    # build de production
 pnpm start    # sert le build de production
 pnpm lint     # ESLint
+pnpm test     # tests du parcours de contact
 ```
 
 ---
@@ -172,6 +170,21 @@ les couches suivantes, dans l'ordre :
 4. **Rate-limit par IP** — 3 messages / 60 s (en mémoire).
 5. **Cloudflare Turnstile** — vérification serveur _fail-closed_ (siteverify).
 6. **Resend** — envoi de l'e-mail avec `replyTo` sur l'adresse du visiteur.
+
+---
+
+## 🏛 La maquette 3D
+
+La lumière de la maquette est calculée à l'avance, puis rangée dans des textures : le
+navigateur n'a que la caméra et la bille à gérer. La scène pèse environ 340 Ko.
+
+- `lib/maquette/shots.ts` : les cadrages, un par moment du récit.
+- `lib/maquette/renderer.ts` : le moteur WebGL 2.
+- `app/components/home/Stage.tsx` : le lien avec le défilement, et les images de secours.
+- `scripts/maquette/` : la géométrie et le calcul de la lumière, avec
+  [son mode d'emploi](./scripts/maquette/README.md).
+
+Ajoutez `?gl=force` à l'adresse pour afficher la scène sans carte graphique.
 
 ---
 
@@ -224,8 +237,8 @@ Distribué sous licence **MIT**. Voir le fichier [`LICENSE`](./LICENSE).
 
 ## 👤 Auteur
 
-**Néhémie Gandonou** — _Gajone Dev_
-Développeur Web & Mobile · Cotonou, Bénin
+**Néhémie Gandonou** (gajone)
+Développeur de logiciels, web et mobile · Cotonou, Bénin
 
 - 🌐 [gajone.dev](https://gajone.dev)
 - 🐙 [github.com/gajonedev](https://github.com/gajonedev)
@@ -238,7 +251,7 @@ Développeur Web & Mobile · Cotonou, Bénin
 ## Captures des projets
 
 Les galeries sont configurées dans `data/projects.ts`, via le tableau `images` de chaque projet.
-Une entrée sans `src` affiche un placeholder ; ajoutez vos fichiers dans `public/projects/<slug>/`
+Un projet dont aucune entrée n’a de `src` montre sa pièce de la maquette ; ajoutez vos fichiers dans `public/projects/<slug>/`
 puis renseignez leur chemin public, un texte alternatif et une légende :
 
 ```ts

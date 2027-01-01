@@ -5,17 +5,16 @@ export {
   siteConfig,
   contactInfo,
   whatsappUrl,
-  homeTrust,
-  homeProblems,
   socialLinks,
-  stats,
   aboutStats,
-  aboutHighlights,
   aboutGuarantees,
 } from "./site";
 
 // Navigation
 export { navLinks, footerLinks, type NavLink } from "./navigation";
+
+// Récit de la page d’accueil
+export { story, type StoryStep } from "./story";
 
 // Services
 export {

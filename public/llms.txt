@@ -1,11 +1,11 @@
-# Néhémie Gandonou — Développeur Web & Mobile au Bénin
+# Néhémie Gandonou, développeur de logiciels, web et mobile, au Bénin
 
-> Développeur web et mobile freelance basé à Cotonou, Bénin. Conception d'applications web fullstack (Next.js, React, TypeScript), d'applications mobiles (Flutter, iOS + Android), de plateformes SaaS et de boutiques e-commerce avec paiement Mobile Money (FedaPay, MTN MoMo, Moov Money). Intervient en présentiel à Cotonou et dans tout le Bénin, et à distance en Afrique de l'Ouest et à l'international. Devis gratuit après un échange sur le projet.
+> Développeur de logiciels indépendant basé à Cotonou, Bénin. Conçoit et développe des logiciels de bout en bout : plateformes web et logiciels métier (Next.js, React, TypeScript), applications mobiles (Flutter, iOS + Android), SaaS et boutiques en ligne avec paiement Mobile Money (FedaPay, MTN MoMo, Moov Money). Intervient en présentiel à Cotonou et dans tout le Bénin, et à distance en Afrique de l'Ouest et à l'international. Devis gratuit après un échange sur le projet.
 
 Informations clés :
 - Nom : Néhémie Gandonou (Gajone Dev)
 - Localisation : Cotonou, Bénin (disponible dans tout le pays et en remote)
-- Contact : https://gajone.dev/contact — email : gajonedev@gmail.com
+- Contact : https://gajone.dev/contact, email : gajonedev@gmail.com
 - Langues : français (anglais pour les projets internationaux)
 - Spécialités : offline-first, intégration Mobile Money, SEO, IoT/systèmes embarqués
 - Stack : Flutter, Next.js, React, TypeScript, Node.js, PostgreSQL, Supabase
@@ -31,7 +31,7 @@ Informations clés :
 ## Expertises techniques
 
 - [Développeur Flutter au Bénin](https://gajone.dev/developpeur-flutter-benin) : apps cross-platform, offline-first, Mobile Money
-- [Développeur Next.js au Bénin](https://gajone.dev/developpeur-nextjs-benin) : sites ultra-rapides et SEO d'excellence
+- [Développeur Next.js au Bénin](https://gajone.dev/developpeur-nextjs-benin) : sites et plateformes web, avec leur référencement
 - [Développeur React au Bénin](https://gajone.dev/developpeur-react-benin) : dashboards et applications métier, TypeScript
 
 ## Réalisations

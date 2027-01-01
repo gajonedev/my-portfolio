@@ -106,7 +106,7 @@ export async function sendContact(
   const to = process.env.CONTACT_TO_EMAIL;
   if (!apiKey || !from || !to) {
     console.error("Missing Resend env vars (RESEND_API_KEY/FROM/TO)");
-    return { ok: false, error: "Service d'envoi indisponible pour le moment." };
+    return { ok: false, error: "Service d’envoi indisponible pour le moment." };
   }
 
   const { name, email, projectType, message, budget, deadline } = parsed.data;
@@ -137,7 +137,7 @@ export async function sendContact(
       from,
       to,
       replyTo: email,
-      subject: `Nouveau message : ${serviceLabel}`,
+      subject: `Nouveau message : ${serviceLabel}`,
       text: [
         `Nom        : ${name}`,
         `Email      : ${email}`,
@@ -151,14 +151,14 @@ export async function sendContact(
     });
     if (error) {
       console.error("Resend error:", error);
-      return { ok: false, error: "Échec de l'envoi. Réessayez plus tard." };
+      return { ok: false, error: "Échec de l’envoi. Réessayez plus tard." };
     }
     return { ok: true };
   } catch (e) {
     console.error("Contact send failed:", e);
     return {
       ok: false,
-      error: "Échec de l'envoi. Réessayez ou écrivez-moi directement.",
+      error: "Échec de l’envoi. Réessayez ou écrivez-moi directement.",
     };
   }
 }

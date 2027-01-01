@@ -1,21 +1,18 @@
-import { serializeJsonLd } from "@/lib/seo";
-import ProjectGallery from "../../components/ui/ProjectGallery";
-import { contactHref, serviceFromPath } from "@/lib/acquisition";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Container from "../../components/Container";
 import PageHeader from "../../components/PageHeader";
-import TechBadge from "../../components/ui/TechBadge";
-import ProjectStatus from "../../components/ui/ProjectStatus";
-import SectionWrapper from "../../components/layout/SectionWrapper";
-import SectionHeading from "../../components/ui/SectionHeading";
-import ProjectCover from "../../components/ui/ProjectCover";
-import ProjectMedia from "../../components/projects/ProjectMedia";
-import { ArrowUpRight } from "lucide-react";
+import { MoreLink } from "../../components/ui/Button";
 import FinalCta from "../../components/ui/FinalCta";
-import { CheckCircle, ExternalLink, Lightbulb } from "@/lib/icons";
-import { projects, getProjectBySlug, siteConfig } from "@/data";
+import ProjectGallery from "../../components/ui/ProjectGallery";
+import ProjectStatus from "../../components/ui/ProjectStatus";
+import ProjectVisual from "../../components/ui/ProjectVisual";
+import TitleBlock from "../../components/ui/TitleBlock";
+import { getProjectBySlug, projects, siteConfig } from "@/data";
+import { contactHref, serviceFromPath } from "@/lib/acquisition";
+import { projectPiece } from "@/lib/maquette/pieces";
+import { serializeJsonLd } from "@/lib/seo";
+import { enumerate } from "@/lib/text";
 
 export const dynamicParams = false;
 
@@ -102,20 +99,13 @@ export default async function ProjectCaseStudyPage({
 
   const hasShots = project.images.some((image) => image.src);
   const studies = projects.filter((p) => p.caseStudy);
-  const next =
-    studies[(studies.findIndex((p) => p.slug === project.slug) + 1) % studies.length];
-  const built =
-    project.status === "in-dev" ? "Ce que je développe" : "Ce que j’ai développé";
-  const featuresTitle =
+  const next = studies[(studies.findIndex((p) => p.slug === project.slug) + 1) % studies.length];
+  const resultsTitle =
     project.status === "live"
-      ? "Fonctionnalités réalisées"
+      ? "Où en est le projet"
       : project.status === "in-dev"
-        ? "Fonctionnalités en développement"
-        : "Fonctionnalités du prototype";
-  const chapters = [
-    { title: "Le point de départ", text: caseStudy.context },
-    { title: "Le besoin à résoudre", text: caseStudy.problem },
-  ];
+        ? "Ce qui est en développement"
+        : "Ce que fait le prototype";
 
   return (
     <>
@@ -125,7 +115,6 @@ export default async function ProjectCaseStudyPage({
       />
 
       <PageHeader
-        kicker="Étude de cas"
         title={project.name}
         description={project.description}
         breadcrumbs={[
@@ -133,178 +122,100 @@ export default async function ProjectCaseStudyPage({
           { label: "Projets", href: "/projects" },
           { label: project.name },
         ]}
+        piece={hasShots ? undefined : projectPiece(project.slug)}
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <ProjectStatus status={project.status} />
-          <span className="text-foreground-muted text-sm">
-            {project.sector.replace("•", "·")}
-          </span>
-          {project.status === "live" && project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pill-ghost"
-            >
-              <span className="pill-ghost-label">Voir le projet en ligne</span>
-              <ExternalLink aria-hidden="true" className="w-4 h-4 pill-ghost-arrow" />
-            </a>
-          )}
-        </div>
+        {project.status === "live" && project.link && (
+          <p>
+            <MoreLink href={project.link}>Ouvrir le site en ligne</MoreLink>
+          </p>
+        )}
       </PageHeader>
 
-      {/* La scène : captures, ou l'appareil en pointillés */}
-      <SectionWrapper className="pt-12 md:pt-16 pb-6">
-        <Container>
-          <div className="case-stage" data-anim="card">
-            {hasShots ? (
-              <ProjectGallery images={project.images} name={project.name} />
-            ) : (
-              <div className="case-cover">
-                <ProjectCover project={project} />
-              </div>
-            )}
-          </div>
-        </Container>
-      </SectionWrapper>
+      <section className="leaf leaf-sheet">
+        <div className="gap-16 md:gap-24 grid wrap">
+          {hasShots && <ProjectGallery images={project.images} name={project.name} />}
 
-      {/* Récit + fiche */}
-      <section className="relative py-20 md:py-28">
-        <Container className="items-start gap-14 lg:gap-20 grid lg:grid-cols-[16rem_minmax(0,1fr)]">
-          <aside className="lg:top-28 lg:sticky">
-            <dl className="flex flex-col divide-y divide-ink/[0.07] text-sm card">
-              <div className="gap-4 grid grid-cols-2 p-5">
-                <div>
-                  <dt className="font-mono text-[0.68rem] text-foreground-subtle uppercase tracking-[0.14em]">
-                    Année
-                  </dt>
-                  <dd className="mt-2 text-foreground">{project.year}</dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[0.68rem] text-foreground-subtle uppercase tracking-[0.14em]">
-                    Secteur
-                  </dt>
-                  <dd className="mt-2 text-foreground">
-                    {project.sector.split("•")[0].trim()}
-                  </dd>
-                </div>
-              </div>
-              <div className="p-5">
-                <dt className="font-mono text-[0.68rem] text-foreground-subtle uppercase tracking-[0.14em]">
-                  {project.skills ? "Compétences mises en œuvre" : "Technologies"}
-                </dt>
-                <dd className="flex flex-wrap gap-2 mt-3">
-                  {(project.skills ?? project.tech).map((t) => (
-                    <TechBadge key={t}>{t}</TechBadge>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-          </aside>
+          <div className="items-start gap-14 lg:gap-24 grid lg:grid-cols-[21rem_minmax(0,1fr)]">
+            <div className="lg:top-28 lg:sticky">
+              <TitleBlock
+                items={[
+                  project.client && (["Pour", project.client] as const),
+                  ["Développé", enumerate(project.scope)],
+                  ["Secteur", enumerate(project.sector.split(" • "))],
+                  ["Année", project.year],
+                  project.status && (["État", <ProjectStatus key="state" status={project.status} />] as const),
+                  [project.skills ? "Savoir-faire" : "Outils", project.skills ? enumerate(project.skills) : project.tech.join(", ")],
+                ]}
+              />
+            </div>
 
-          <div className="flex flex-col gap-20 md:gap-24 min-w-0">
-            {chapters.map((chapter, index) => (
-              <section key={chapter.title} className="flex flex-col gap-5">
-                <h2 className="ed-kicker" data-anim="fade">
-                  <span className="font-mono text-foreground-subtle">(0{index + 1})</span>
-                  <span aria-hidden="true" className="ed-kicker-line" />
-                  {chapter.title}
+            <div className="gap-16 md:gap-20 grid max-w-3xl">
+              <div data-reveal className="gap-5 grid">
+                <h2 className="t-2">Le besoin</h2>
+                <p className="lead">{caseStudy.context}</p>
+                <p className="lead">{caseStudy.problem}</p>
+              </div>
+
+              <div data-reveal className="gap-8 grid">
+                <h2 className="t-2">
+                  {project.status === "in-dev" ? "Ce que je développe" : "Ce que j’ai développé"}
                 </h2>
-                <p data-anim="fade" className="case-lead">
-                  {chapter.text}
-                </p>
-              </section>
-            ))}
-
-            <section className="flex flex-col gap-8">
-              <SectionHeading index="03" kicker="Réalisation" title={built} />
-              <ol className="vsteps" data-process>
-                {caseStudy.solution.map((step, index) => (
-                  <li key={step.slice(0, 40)} className="vstep" data-step>
-                    <span aria-hidden="true" className="vstep-dot" />
-                    <span className="vstep-num">0{index + 1}</span>
-                    <p>{step}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section className="flex flex-col gap-6 p-8 md:p-10 svc-card" data-anim="card">
-              <p className="ed-kicker">
-                <span className="font-mono text-foreground-subtle">(04)</span>
-                <span aria-hidden="true" className="ed-kicker-line" />
-                Résultat
-              </p>
-              <h2 className="font-display font-medium text-[clamp(1.6rem,2.8vw,2.2rem)] text-foreground tracking-[-0.02em]">
-                {featuresTitle}
-              </h2>
-              <ul className="gap-x-8 gap-y-4 grid sm:grid-cols-2">
-                {caseStudy.results.map((result) => (
-                  <li key={result.slice(0, 40)} className="flex items-start gap-3">
-                    <CheckCircle className="mt-0.5 w-5 h-5 text-primary shrink-0" />
-                    <p className="text-foreground-muted text-sm leading-relaxed">
-                      {result}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {caseStudy.highlights && caseStudy.highlights.length > 0 && (
-              <section className="flex flex-col gap-8">
-                <SectionHeading index="05" kicker="Décisions" title="Les choix que j’ai faits" />
-                <ul className="flex flex-col">
-                  {caseStudy.highlights.map((highlight) => (
-                    <li
-                      key={highlight.slice(0, 40)}
-                      data-anim="fade"
-                      className="flex items-start gap-4 py-5 border-ink/[0.07] border-t"
-                    >
-                      <Lightbulb className="mt-0.5 w-5 h-5 text-primary shrink-0" />
-                      <p className="text-foreground-muted leading-relaxed">
-                        {highlight}
-                      </p>
+                <ol className="steps">
+                  {caseStudy.solution.map((step) => (
+                    <li key={step.slice(0, 40)}>
+                      <p>{step}</p>
                     </li>
                   ))}
+                </ol>
+              </div>
+
+              <div data-reveal className="gap-6 grid p-7 md:p-10 card">
+                <h2 className="t-3">{resultsTitle}</h2>
+                <ul className="dots">
+                  {caseStudy.results.map((result) => (
+                    <li key={result.slice(0, 40)}>{result}</li>
+                  ))}
                 </ul>
-              </section>
-            )}
+              </div>
+
+              {caseStudy.highlights && caseStudy.highlights.length > 0 && (
+                <div data-reveal className="gap-6 grid">
+                  <h2 className="t-3">Mes choix de conception</h2>
+                  <ul className="dots">
+                    {caseStudy.highlights.map((highlight) => (
+                      <li key={highlight.slice(0, 40)}>{highlight}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* Projet suivant */}
-      {next && next.slug !== project.slug ? (
-        <section className="relative py-20 md:py-28 home-divider">
-          <Container className="flex flex-col gap-10">
-            <Link href={`/projects/${next.slug}`} className="next-project">
-              <span className="flex flex-col gap-5 min-w-0">
-                <span className="ed-kicker">
-                  <span aria-hidden="true" className="ed-kicker-line" />
-                  Projet suivant
-                </span>
-                <span className="next-project-name">{next.name}</span>
-                <span className="text-foreground-muted">
-                  {next.sector.replace("•", "·")}
-                </span>
-              </span>
-              <span aria-hidden="true" className="next-project-media">
-                <ProjectMedia project={next} sizes="(max-width: 1024px) 100vw, 480px" />
-              </span>
-            </Link>
-            <Link href="/projects" className="w-fit pill-ghost">
-              <span className="pill-ghost-label">Tous les projets</span>
-              <ArrowUpRight aria-hidden="true" className="w-4 h-4 pill-ghost-arrow" />
-            </Link>
-          </Container>
+      {next && next.slug !== project.slug && (
+        <section className="leaf">
+          <div className="gap-10 grid wrap">
+            <article data-reveal className="relative spread tile">
+              <ProjectVisual project={next} sizes="(min-width: 64rem) 40rem, 92vw" />
+              <div className="gap-4 grid">
+                <p className="text-soft">Projet suivant</p>
+                <h2 className="t-2">
+                  <Link href={`/projects/${next.slug}`} className="tile-link">
+                    {next.name}
+                  </Link>
+                </h2>
+                <p className="lead">{next.description}</p>
+              </div>
+            </article>
+          </div>
         </section>
-      ) : null}
+      )}
 
       <FinalCta
-        title="Un projet similaire en tête ?"
-        text="Vous avez un besoin similaire ? Parlons de ce que vous souhaitez construire."
-        whatsappLabel="Discuter de mon projet"
-        whatsappMessage={`Bonjour Néhémie, j'ai vu l'étude de cas « ${project.name} » et j'ai un projet similaire à discuter.`}
+        title="Un besoin qui ressemble à celui-ci ?"
+        text="Racontez-moi votre situation. Nous verrons ce qui peut être repris et ce qui doit être pensé pour vous."
+        whatsappMessage={`Bonjour Néhémie, j’ai vu l’étude de cas « ${project.name} » et j’ai un projet similaire à discuter.`}
         secondary={{
           href: contactHref(
             serviceFromPath(`/projects/${project.slug}`) ??
@@ -313,7 +224,7 @@ export default async function ProjectCaseStudyPage({
                 : "creation-application-web"),
             `/projects/${project.slug}`,
           ),
-          label: "Décrire un projet similaire",
+          label: "Décrire mon projet",
         }}
       />
     </>

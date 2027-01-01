@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import Container from "../Container";
-import SectionWrapper from "../layout/SectionWrapper";
 import TableOfContents from "./TableOfContents";
+import TitleBlock from "./TitleBlock";
 
 export interface LegalSection {
   id: string;
@@ -9,55 +8,33 @@ export interface LegalSection {
   content: ReactNode;
 }
 
-/*
- * Legal pages (mentions légales, confidentialité): a sticky summary whose
- * rail follows the reading, and numbered sections set for reading.
- */
+// Legal pages: a summary that follows the reading, and text set to be read.
 export default function LegalDocument({ sections }: { sections: LegalSection[] }) {
   return (
-    <SectionWrapper className="py-16 md:py-24">
-      <Container className="items-start gap-12 lg:gap-20 grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <section className="leaf leaf-sheet">
+      <div className="items-start gap-12 lg:gap-24 grid lg:grid-cols-[17rem_minmax(0,44rem)] wrap">
         <aside className="lg:top-28 lg:sticky">
           <TableOfContents
             label="Sommaire de la page"
             headings={sections.map(({ id, title }) => ({ id, text: title }))}
           />
         </aside>
-
-        <div className="legal">
-          {sections.map((section, index) => (
-            <section
-              key={section.id}
-              aria-labelledby={section.id}
-              className="legal-section"
-            >
-              <span aria-hidden="true" className="legal-num">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="flex flex-col gap-5 min-w-0">
-                <h2 id={section.id} className="legal-title">
-                  {section.title}
-                </h2>
-                <div className="legal-body">{section.content}</div>
-              </div>
+        <div className="gap-14 grid">
+          {sections.map((section) => (
+            <section key={section.id} aria-labelledby={section.id} className="gap-4 grid">
+              <h2 id={section.id} className="t-3">
+                {section.title}
+              </h2>
+              <div className="prose">{section.content}</div>
             </section>
           ))}
         </div>
-      </Container>
-    </SectionWrapper>
+      </div>
+    </section>
   );
 }
 
-// Label / value rows (publisher, host…).
+/** Label and value lines (publisher, host). */
 export function LegalFacts({ items }: { items: [string, ReactNode][] }) {
-  return (
-    <dl className="legal-facts">
-      {items.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <TitleBlock items={items} />;
 }
