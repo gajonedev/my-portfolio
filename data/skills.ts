@@ -6,7 +6,6 @@ export interface SkillCategory {
 }
 
 export interface Value {
-  iconName: string;
   title: string;
   description: string;
 }
@@ -32,53 +31,45 @@ export const skills: SkillCategory[] = [
 
 export const values: Value[] = [
   {
-    iconName: "Award",
-    title: "Soigner les détails",
+    title: "Je prépare le plan avant de développer",
     description:
-      "Je vérifie les écrans, les formulaires et les cas d’erreur : ce sont aussi eux qui rendent une application agréable à utiliser.",
+      "Les personnes, les règles, les données, les outils à relier : je mets tout à plat avec vous. Vous savez ce que je vais développer, et dans quel ordre.",
   },
   {
-    iconName: "Code",
-    title: "Préparer la suite",
+    title: "Je pars du terrain",
     description:
-      "J’organise le code et sa documentation pour que votre application puisse évoluer, avec moi ou avec un autre développeur.",
+      "Je tiens compte des téléphones, des connexions et des habitudes des personnes qui utiliseront votre logiciel.",
   },
   {
-    iconName: "Rocket",
-    title: "Penser aux conditions d’usage",
+    title: "Je vous montre l’avancement",
     description:
-      "Je tiens compte des téléphones, des connexions et des habitudes des personnes qui utiliseront votre application.",
+      "Vous essayez les fonctionnalités au fil du développement et vous me dites ce qui vous convient ou ce qui doit changer.",
   },
   {
-    iconName: "Users",
-    title: "Travailler avec vous",
+    title: "Je prépare la suite",
     description:
-      "Je vous montre les nouvelles fonctions au fil du développement. Vous les essayez et vous me dites ce qui vous convient ou ce qui doit changer.",
+      "J’organise le code et sa documentation pour que votre logiciel puisse évoluer, avec moi ou avec une autre équipe.",
   },
 ];
 
 export const processSteps = [
   {
     title: "Nous parlons de votre besoin",
-    iconName: "Search",
     description:
-      "Vous m’expliquez votre activité, vos utilisateurs et ce qui vous manque aujourd’hui. Je vous aide à choisir les premières fonctionnalités.",
+      "Vous m’expliquez votre activité, vos utilisateurs et ce qui vous manque aujourd’hui. Je vous aide à choisir ce qui compte pour la première version.",
   },
   {
-    title: "Je prépare les écrans",
-    iconName: "Lightbulb",
+    title: "Je prépare le plan",
     description:
-      "Je vous montre comment l’application va fonctionner. Nous ajustons les parcours avant de passer au développement.",
+      "Les écrans, les règles, les outils à relier, le budget et le calendrier. Nous l’ajustons ensemble avant le développement.",
   },
   {
-    title: "Je développe votre application",
-    iconName: "Code",
+    title: "Je développe le logiciel",
     description:
-      "Vous pouvez essayer les fonctionnalités au fil de l’avancement. Vos retours me permettent de corriger ce qui doit l’être.",
+      "Vous essayez les fonctionnalités au fil de l’avancement. Vos retours me permettent de corriger ce qui doit l’être.",
   },
   {
-    title: "Je vous accompagne au lancement",
-    iconName: "Rocket",
+    title: "Nous ouvrons au public",
     description:
       "Je m’occupe de la mise en ligne et je vous explique comment utiliser l’outil. Nous convenons aussi du suivi après la livraison.",
   },

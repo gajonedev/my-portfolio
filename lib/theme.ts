@@ -1,23 +1,23 @@
-// Night (default) and day themes. The choice lives on <html data-theme> and
-// in localStorage; the colors themselves are the tokens of app/globals.css.
+// Day (default) and night themes. The choice lives on <html data-theme> and
+// in localStorage; the colors themselves are in app/styles/tokens.css.
 
 export type Theme = "dark" | "light";
 
-const STORAGE_KEY = "ng-theme";
+const STORAGE_KEY = "gajone-theme";
 
-// Mobile browser bar: same color as --background, so the page runs edge to
+// Mobile browser bar: same color as --bg, so the page runs edge to
 // edge without a visible seam.
-const BAR_COLORS: Record<Theme, string> = { dark: "#050507", light: "#fbf9fa" };
+const BAR_COLORS: Record<Theme, string> = { dark: "#1e1428", light: "#efebf5" };
 
 // Inline, first script of <head>: sets the theme before anything is painted.
 // It also creates the theme-color tag, which React would otherwise restore to
 // its server value.
-export const themeScript = `(function(){var t="dark";try{if(localStorage.getItem("${STORAGE_KEY}")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t;var m=document.createElement("meta");m.name="theme-color";m.content=${JSON.stringify(BAR_COLORS)}[t];document.head.appendChild(m)})()`;
+export const themeScript = `(function(){var t="light";try{if(localStorage.getItem("${STORAGE_KEY}")==="dark")t="dark"}catch(e){}document.documentElement.dataset.theme=t;var m=document.createElement("meta");m.name="theme-color";m.content=${JSON.stringify(BAR_COLORS)}[t];document.head.appendChild(m)})()`;
 
 const listeners = new Set<() => void>();
 
 export const readTheme = (): Theme =>
-  document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
@@ -30,7 +30,7 @@ function applyTheme(theme: Theme) {
 // The theme also follows a change made in another tab.
 const onStorage = (event: StorageEvent) => {
   if (event.key !== STORAGE_KEY) return;
-  applyTheme(event.newValue === "light" ? "light" : "dark");
+  applyTheme(event.newValue === "dark" ? "dark" : "light");
 };
 
 /** Calls `listener` after every theme change; returns the unsubscriber. */
@@ -86,8 +86,8 @@ export function toggleTheme(origin: { x: number; y: number }) {
       root.animate(
         { clipPath: [`circle(0px ${at})`, `circle(${radius}px ${at})`] },
         {
-          duration: 700,
-          easing: "cubic-bezier(0.76, 0, 0.24, 1)",
+          duration: 900,
+          easing: "cubic-bezier(0.65, 0, 0.35, 1)",
           pseudoElement: "::view-transition-new(root)",
         },
       );

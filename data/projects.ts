@@ -24,11 +24,14 @@ export interface ProjectImage {
 
 export interface Project {
   role: string;
+  /** Pour qui ou avec qui, quand c’est un fait établi. */
+  client?: string;
+  /** Les parties de la solution que j’ai construites. */
+  scope: string[];
   images: ProjectImage[];
   slug: string;
   name: string;
   sector: string;
-  iconName: string;
   /** Description courte — cartes de la page d'accueil */
   description: string;
   /** Bénéfice concret pour le client — mis en avant sur les cartes (orienté résultat, pas technique) */
@@ -53,20 +56,21 @@ export function getProjectBySlug(slug: string): Project | undefined {
 export const projects: Project[] = [
   {
     slug: "miss-mister-enset",
+    client: "Le comité d’organisation du concours",
+    scope: ["Site public", "Vote payant par Mobile Money", "Espace d’administration"],
     name: "Miss & Mister ENSET",
     sector: "Événementiel • Vote en ligne",
-    iconName: "Crown",
     year: "2026",
     status: "live",
     featured: true,
     link: "https://miss-mister-enset.com",
-    role: "J'ai conçu et développé le site, le vote payant et l’espace d’administration du concours.",
+    role: "J’ai conçu et développé le site, le vote payant et l’espace d’administration du concours.",
     description:
-      "Pour le comité d’organisation du concours Miss & Mister ENSET de Lokossa, j'ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès.",
+      "Pour le comité d’organisation du concours Miss & Mister ENSET de Lokossa, j’ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès.",
     impact:
       "Le site est en ligne et le palmarès de la 8e édition y est publié.",
     summary:
-      "Pour le comité d’organisation du concours Miss & Mister ENSET de Lokossa, j'ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès. Le comité gère chaque édition depuis un espace d’administration.",
+      "Pour le comité d’organisation du concours Miss & Mister ENSET de Lokossa, j’ai développé le site de l’événement : présentation des candidats, vote en ligne payé par Mobile Money et publication du palmarès. Le comité gère chaque édition depuis un espace d’administration.",
     tech: [
       "Next.js",
       "tRPC",
@@ -108,11 +112,11 @@ export const projects: Project[] = [
       problem:
         "Le comité voulait présenter les candidats, recueillir des votes payants en ligne et publier les résultats, tout en gérant lui-même chaque édition.",
       solution: [
-        "J'ai conçu le site public : l’événement, les candidats, la galerie et les éditions précédentes.",
-        "J'ai intégré FedaPay pour le vote : le votant paie par Mobile Money et ses votes sont crédités après la confirmation du paiement.",
+        "J’ai conçu le site public : l’événement, les candidats, la galerie et les éditions précédentes.",
+        "J’ai intégré FedaPay pour le vote : le votant paie par Mobile Money et ses votes sont crédités après la confirmation du paiement.",
         "Je traite chaque issue du paiement (réussi, échoué, expiré, remboursé) et je relis régulièrement les commandes restées ouvertes.",
-        "J'ai construit un espace d’administration par édition : candidats, médias, partenaires, ouverture et clôture des votes, suivi des paiements et publication du palmarès.",
-        "J'ai travaillé la mise en scène : ouverture animée, palmarès révélé au défilement, palette bordeaux et or propre au concours.",
+        "J’ai construit un espace d’administration par édition : candidats, médias, partenaires, ouverture et clôture des votes, suivi des paiements et publication du palmarès.",
+        "J’ai travaillé la mise en scène : ouverture animée, palmarès révélé au défilement, palette bordeaux et or propre au concours.",
       ],
       results: [
         "Le site est en ligne avec les candidats et le palmarès de la 8e édition.",
@@ -120,23 +124,24 @@ export const projects: Project[] = [
       ],
       highlights: [
         "Un même paiement ne crédite les votes qu’une seule fois, même si FedaPay envoie plusieurs notifications.",
-        "J'ai limité les tentatives de paiement par appareil et par numéro pour éviter les abus.",
+        "J’ai limité les tentatives de paiement par appareil et par numéro pour éviter les abus.",
       ],
     },
   },
   {
     slug: "agrifresh",
+    client: "AgroConnect",
+    scope: ["Application mobile", "Espace de gestion web", "Serveur commun", "Notifications et SMS"],
     name: "AgriFresh",
     sector: "Agriculture • Marketplace",
-    iconName: "Sprout",
     // status: "in-dev",
     year: "2026",
     featured: true,
-    role: "J'ai conçu et développé la solution pour AgroConnect, de l’architecture technique aux applications. J'ai aussi pris en charge sa mise en production.",
+    role: "J’ai conçu et développé la solution pour AgroConnect, de l’architecture technique aux applications.",
     description:
-      "Pour AgroConnect, j'ai développé une plateforme qui met en relation les producteurs de produits frais et les consommateurs au Bénin, avec une application mobile et un espace de gestion web.",
+      "Pour AgroConnect, j’ai développé une plateforme qui met en relation les producteurs de produits frais et les consommateurs au Bénin, avec une application mobile et un espace de gestion web.",
     summary:
-      "Avec AgriFresh, AgroConnect souhaite rapprocher les producteurs de produits frais des consommateurs au Bénin. J'ai développé l’application mobile, le dashboard d’administration et le backend qui les relie.",
+      "Avec AgriFresh, AgroConnect souhaite rapprocher les producteurs de produits frais des consommateurs au Bénin. J’ai développé l’application mobile, le dashboard d’administration et le backend qui les relie.",
     tech: [],
     skills: [
       "Développement mobile",
@@ -150,121 +155,121 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        alt: "agrifresh",
+        alt: "Application AgriFresh, côté client",
         src: "/projects/agrifresh/1.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Application AgriFresh, suivi des commandes par le client",
         src: "/projects/agrifresh/2.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Application AgriFresh, côté livreur",
         src: "/projects/agrifresh/3.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Application AgriFresh, gains et notifications du livreur",
         src: "/projects/agrifresh/4.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Application AgriFresh, côté producteur",
         src: "/projects/agrifresh/5.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Application AgriFresh, gains et boutique du producteur",
         src: "/projects/agrifresh/6.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, tableau de bord",
         src: "/projects/agrifresh/7.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, liste des commandes",
         src: "/projects/agrifresh/8.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, adresse de livraison sur la carte",
         src: "/projects/agrifresh/9.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, livraisons",
         src: "/projects/agrifresh/10.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, paiements",
         src: "/projects/agrifresh/11.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, producteurs",
         src: "/projects/agrifresh/12.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, fiche d’un producteur",
         src: "/projects/agrifresh/13.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, produits",
         src: "/projects/agrifresh/14.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, avis des clients",
         src: "/projects/agrifresh/16.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, zone de livraison",
         src: "/projects/agrifresh/17.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, fiche d’un livreur",
         src: "/projects/agrifresh/18.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, livreurs",
         src: "/projects/agrifresh/19.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, fiche d’un client",
         src: "/projects/agrifresh/20.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, livreurs en thème sombre",
         src: "/projects/agrifresh/21.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, livreur en thème sombre",
         src: "/projects/agrifresh/22.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, zone de livraison en thème sombre",
         src: "/projects/agrifresh/23.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, gains d’un livreur",
         src: "/projects/agrifresh/24.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, administrateurs",
         src: "/projects/agrifresh/25.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, administrateurs en thème sombre",
         src: "/projects/agrifresh/26.png",
       },
       {
-        alt: "agrifresh",
+        alt: "Espace de gestion, préférences",
         src: "/projects/agrifresh/27.png",
       },
     ],
     caseStudy: {
       context:
-        "AgroConnect m’a confié la conception et le développement d’AgriFresh, une marketplace de produits frais pour le secteur agroalimentaire béninois. Je travaille sur les deux volets du projet : l’application destinée aux utilisateurs et les outils de gestion de la plateforme.",
+        "AgroConnect m’a confié la conception et le développement d’AgriFresh, une marketplace de produits frais pour le secteur agroalimentaire béninois. Je travaille sur les deux volets du projet : l’application destinée aux utilisateurs et les outils de gestion de la plateforme.",
       problem:
         "Le besoin est de faciliter les échanges entre producteurs et consommateurs, tout en donnant à AgroConnect un espace central pour administrer la plateforme. L’application mobile et le dashboard doivent partager les mêmes données pour que l’équipe puisse suivre l’activité.",
       solution: [
-        "J'ai conçu l’architecture et le backend communs à l’application mobile et au dashboard web.",
-        "J'ai développé l’application mobile pour la mise en relation entre producteurs de produits frais et consommateurs.",
-        "J'ai construit le dashboard web pour qu’AgroConnect administre la plateforme et gère son activité au même endroit.",
-        "J'ai développé la gestion des données et l’authentification, puis j’ai intégré les services de notifications et de SMS.",
-        "J'ai préparé le déploiement. La mise en production reste une étape à venir.",
+        "J’ai conçu l’architecture et le backend communs à l’application mobile et au dashboard web.",
+        "J’ai développé l’application mobile pour la mise en relation entre producteurs de produits frais et consommateurs.",
+        "J’ai construit le dashboard web pour qu’AgroConnect administre la plateforme et gère son activité au même endroit.",
+        "J’ai développé la gestion des données et l’authentification, puis j’ai intégré les services de notifications et de SMS.",
+        "J’ai préparé le déploiement. La mise en production reste une étape à venir.",
       ],
       results: [
         "Une application mobile pour les utilisateurs de la marketplace.",
@@ -273,14 +278,15 @@ export const projects: Project[] = [
         "Un système de notifications et de SMS pour les échanges avec les utilisateurs.",
       ],
       highlights: [
-        "J'ai développé les interfaces mobile et web autour d’un backend commun pour garder les données cohérentes.",
-        "J'ai pris en charge la conception et le développement de l’ensemble, avec un déploiement effectué à l’issue du développement.",
+        "J’ai développé les interfaces mobile et web autour d’un backend commun pour garder les données cohérentes.",
+        "J’ai pris en charge la conception et le développement de l’ensemble.",
       ],
     },
   },
   {
     slug: "weman-lms",
-    role: "J'ai conçu et développé la plateforme web, les paiements et les traitements automatiques.",
+    scope: ["Espace des formateurs", "Parcours des apprenants", "Paiement Mobile Money", "Certificats automatiques"],
+    role: "J’ai conçu et développé la plateforme web, les paiements et les traitements automatiques.",
     images: [
       {
         alt: "Vue d’ensemble du produit",
@@ -325,13 +331,12 @@ export const projects: Project[] = [
     ],
     name: "Wéman LMS",
     sector: "eLearning • Plateforme",
-    iconName: "GraduationCap",
     description:
-      "J'ai développé une plateforme où les formateurs peuvent publier leurs cours et les apprenants payer par Mobile Money, suivre leur progression et obtenir un certificat.",
+      "J’ai développé une plateforme où les formateurs peuvent publier leurs cours et les apprenants payer par Mobile Money, suivre leur progression et obtenir un certificat.",
     impact:
       "Le parcours d’achat, l’accès aux vidéos et le suivi de progression sont réunis dans la plateforme.",
     summary:
-      "J'ai développé une plateforme où les formateurs peuvent publier leurs cours et les apprenants payer par Mobile Money, suivre leur progression et obtenir un certificat. Une plateforme de cours en ligne adaptée aux usages du Bénin : paiement Mobile Money, consultation sur téléphone et connexions parfois limitées.",
+      "J’ai développé une plateforme où les formateurs peuvent publier leurs cours et les apprenants payer par Mobile Money, suivre leur progression et obtenir un certificat. Une plateforme de cours en ligne adaptée aux usages du Bénin : paiement Mobile Money, consultation sur téléphone et connexions parfois limitées.",
     tech: [
       "Next.js",
       "Drizzle ORM",
@@ -345,7 +350,7 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       context:
-        "Avec Wéman, je travaille sur une plateforme de cours en ligne adaptée aux usages du Bénin : paiement Mobile Money, consultation sur téléphone et connexions parfois limitées.",
+        "Avec Wéman, je travaille sur une plateforme de cours en ligne adaptée aux usages du Bénin : paiement Mobile Money, consultation sur téléphone et connexions parfois limitées.",
       problem:
         "Je voulais réunir la publication des cours, l’achat, le suivi et les certificats dans un même parcours, sans demander aux formateurs de gérer eux-mêmes les opérations techniques.",
       solution: [
@@ -358,7 +363,7 @@ export const projects: Project[] = [
       results: [
         "Le parcours d’achat, l’accès aux vidéos et le suivi de progression sont réunis dans la plateforme.",
         "Les formateurs disposent d’un espace pour préparer et publier leurs cours.",
-        "Je poursuis le développement de Wéman ; la plateforme n’est pas encore lancée.",
+        "Je poursuis le développement de Wéman ; la plateforme n’est pas encore lancée.",
       ],
       highlights: [
         "J’ai séparé les tâches comme la génération des certificats et les emails du parcours de lecture.",
@@ -368,7 +373,8 @@ export const projects: Project[] = [
   },
   {
     slug: "afcom",
-    role: "J'ai conçu l’application mobile, son stockage sur le téléphone et sa synchronisation.",
+    scope: ["Application mobile", "Stockage hors ligne", "Synchronisation"],
+    role: "J’ai conçu l’application mobile, son stockage sur le téléphone et sa synchronisation.",
     images: [
       {
         alt: "Vue d’ensemble du produit",
@@ -379,19 +385,18 @@ export const projects: Project[] = [
     ],
     name: "AfCom",
     sector: "Mobile • Commerce",
-    iconName: "Store",
     description:
-      "Avec AfCom, j'ai travaillé sur une application qui permet aux commerçants de suivre leurs ventes, leurs stocks et leurs dépenses, même sans connexion.",
+      "Avec AfCom, j’ai travaillé sur une application qui permet aux commerçants de suivre leurs ventes, leurs stocks et leurs dépenses, même sans connexion.",
     impact:
       "Le prototype permet de saisir des ventes et des dépenses sans réseau.",
     summary:
-      "Avec AfCom, j'ai travaillé sur une application qui permet aux commerçants de suivre leurs ventes, leurs stocks et leurs dépenses, même sans connexion. AfCom part d’un besoin simple : garder une trace des ventes et des stocks sans dépendre d’un cahier ni d’une connexion permanente.",
+      "Avec AfCom, j’ai travaillé sur une application qui permet aux commerçants de suivre leurs ventes, leurs stocks et leurs dépenses, même sans connexion. AfCom part d’un besoin simple : garder une trace des ventes et des stocks sans dépendre d’un cahier ni d’une connexion permanente.",
     tech: ["Flutter", "Dart", "Supabase", "SQLite"],
     year: "2024",
     featured: true,
     caseStudy: {
       context:
-        "AfCom part d’un besoin simple : garder une trace des ventes et des stocks sans dépendre d’un cahier ni d’une connexion permanente.",
+        "AfCom part d’un besoin simple : garder une trace des ventes et des stocks sans dépendre d’un cahier ni d’une connexion permanente.",
       problem:
         "Je voulais permettre à un commerçant d’enregistrer son activité sur son téléphone, puis de retrouver les informations utiles pour suivre ses stocks et ses dépenses.",
       solution: [
@@ -406,14 +411,15 @@ export const projects: Project[] = [
         "Les tableaux de bord s’appuient sur les données enregistrées pour présenter l’activité.",
       ],
       highlights: [
-        "J’ai construit l’application autour du stockage local : les opérations courantes ne passent pas d’abord par le serveur.",
+        "J’ai construit l’application autour du stockage local : les opérations courantes ne passent pas d’abord par le serveur.",
         "J’ai vérifié l’enregistrement et la reprise de synchronisation après des coupures réseau.",
       ],
     },
   },
   {
     slug: "smartvilla",
-    role: "J'ai développé l’application mobile et ses échanges avec les équipements de la villa.",
+    scope: ["Application mobile", "Serveur", "Échanges avec les équipements"],
+    role: "J’ai développé l’application mobile et ses échanges avec les équipements de la villa.",
     images: [
       {
         alt: "Vue d’ensemble du produit",
@@ -424,20 +430,19 @@ export const projects: Project[] = [
     ],
     name: "SmartVilla",
     sector: "IoT • Smart Home",
-    iconName: "Home",
     description:
       "J’ai développé une application pour commander l’éclairage et le portail d’une villa, recevoir l’état des équipements et consulter les mesures des capteurs.",
     impact:
       "Le prototype réunit le pilotage de l’éclairage, du portail et la consultation des capteurs.",
     summary:
-      "J’ai développé une application pour commander l’éclairage et le portail d’une villa, recevoir l’état des équipements et consulter les mesures des capteurs. SmartVilla relie une application mobile à des équipements de domotique : éclairage, portail, sécurité et compteurs. Il fallait que les commandes et les informations circulent entre le téléphone et les contrôleurs.",
+      "J’ai développé une application pour commander l’éclairage et le portail d’une villa, recevoir l’état des équipements et consulter les mesures des capteurs. SmartVilla relie une application mobile à des équipements de domotique : éclairage, portail, sécurité et compteurs. Il fallait que les commandes et les informations circulent entre le téléphone et les contrôleurs.",
     tech: ["Flutter", "ESP32", "MQTT", "Node.js", "FreeRTOS"],
     year: "2025",
     status: "preview",
     featured: true,
     caseStudy: {
       context:
-        "SmartVilla relie une application mobile à des équipements de domotique : éclairage, portail, sécurité et compteurs. Il fallait que les commandes et les informations circulent entre le téléphone et les contrôleurs.",
+        "SmartVilla relie une application mobile à des équipements de domotique : éclairage, portail, sécurité et compteurs. Il fallait que les commandes et les informations circulent entre le téléphone et les contrôleurs.",
       problem:
         "Mon travail consistait à donner accès à ces équipements depuis le téléphone, avec un retour de leur état et une reprise des échanges après une coupure.",
       solution: [
@@ -460,6 +465,8 @@ export const projects: Project[] = [
   },
   {
     slug: "archiform",
+    client: "Un formateur",
+    scope: ["Page de formation", "Paiement", "Envoi automatique des accès"],
     role: "J’ai développé la page de formation, le paiement et l’envoi automatique des accès.",
     images: [
       {
@@ -471,12 +478,11 @@ export const projects: Project[] = [
     ],
     name: "ArchiForm",
     sector: "Landing • Paiement",
-    iconName: "CreditCard",
     description:
-      "J’ai créé une page d’inscription à une formation : après le paiement, l’apprenant reçoit un email et l’accès aux ressources dans Google Drive.",
+      "J’ai créé une page d’inscription à une formation : après le paiement, l’apprenant reçoit un email et l’accès aux ressources dans Google Drive.",
     impact: "La page de formation et le parcours de paiement sont en ligne.",
     summary:
-      "J’ai créé une page d’inscription à une formation : après le paiement, l’apprenant reçoit un email et l’accès aux ressources dans Google Drive. Pour cette formation, il fallait présenter le programme et permettre l’inscription sans envoyer manuellement les ressources à chaque nouvel apprenant.",
+      "J’ai créé une page d’inscription à une formation : après le paiement, l’apprenant reçoit un email et l’accès aux ressources dans Google Drive. Pour cette formation, il fallait présenter le programme et permettre l’inscription sans envoyer manuellement les ressources à chaque nouvel apprenant.",
     tech: ["Next.js", "Node.js", "Google Drive API", "Resend"],
     link: "https://ambc.vercel.app",
     year: "2025",
@@ -502,6 +508,7 @@ export const projects: Project[] = [
   },
   {
     slug: "afreel",
+    scope: ["Application mobile", "Devis et factures PDF", "Suivi des paiements"],
     role: "Je développe l’application mobile et les fonctions de devis et de facturation.",
     images: [
       {
@@ -513,7 +520,6 @@ export const projects: Project[] = [
     ],
     name: "Afreel",
     sector: "Mobile • Facturation",
-    iconName: "Receipt",
     description:
       "J’ai conçu Afreel pour préparer des devis et des factures depuis un téléphone, les partager en PDF et suivre les paiements.",
     impact:
@@ -531,7 +537,7 @@ export const projects: Project[] = [
       solution: [
         "J’ai prévu la création de devis et de factures avec numérotation et informations du prestataire.",
         "Je génère les documents en PDF pour les partager par email ou WhatsApp.",
-        "J’ai ajouté les statuts de suivi : brouillon, envoyé, payé et en retard.",
+        "J’ai ajouté les statuts de suivi : brouillon, envoyé, payé et en retard.",
         "Je conserve les fiches clients et les documents en SQLite pour permettre leur consultation hors ligne.",
       ],
       results: [
@@ -543,6 +549,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fintech",
+    scope: ["Application mobile", "Serveur", "Budgets et alertes"],
     role: "Je développe l’application mobile et le serveur qui gère ses données.",
     images: [
       {
@@ -554,7 +561,6 @@ export const projects: Project[] = [
     ],
     name: "Fintech",
     sector: "Finance • Gestion",
-    iconName: "Wallet",
     description:
       "Je travaille sur une application pour réunir revenus, dépenses, budgets et objectifs d’épargne, quel que soit le compte utilisé.",
     impact:
@@ -570,7 +576,7 @@ export const projects: Project[] = [
       problem:
         "Le projet devait réunir les opérations, les classer et permettre à l’utilisateur de comparer ses dépenses au budget qu’il s’est fixé.",
       solution: [
-        "J’ai prévu une saisie des opérations par compte : espèces, banque ou Mobile Money.",
+        "J’ai prévu une saisie des opérations par compte : espèces, banque ou Mobile Money.",
         "Je classe les transactions récurrentes pour faciliter les prochaines saisies.",
         "J’ai ajouté des budgets par catégorie et des alertes de dépassement.",
         "Le serveur Node.js et PostgreSQL permet de sauvegarder les données et de les synchroniser entre appareils.",
@@ -584,6 +590,8 @@ export const projects: Project[] = [
   },
   {
     slug: "iveges",
+    client: "Un projet à deux, avec un co-développeur",
+    scope: ["Application mobile", "Communication avec les capteurs"],
     role: "J’ai développé l’application mobile et l’architecture de communication avec les capteurs, avec un co-développeur.",
     images: [
       {
@@ -595,12 +603,11 @@ export const projects: Project[] = [
     ],
     name: "iVeges",
     sector: "IoT • Agriculture",
-    iconName: "Sprout",
     description:
-      "Sur iVeges, j’ai relié une application mobile à un système d’irrigation : elle permet de consulter les capteurs, les arrosages et les alertes.",
+      "Sur iVeges, j’ai relié une application mobile à un système d’irrigation : elle permet de consulter les capteurs, les arrosages et les alertes.",
     impact: "Le système commande l’arrosage à partir des données des capteurs.",
     summary:
-      "Sur iVeges, j’ai relié une application mobile à un système d’irrigation : elle permet de consulter les capteurs, les arrosages et les alertes. iVeges est un projet d’irrigation pilotée par des capteurs. J’y ai travaillé sur l’application mobile et les échanges avec le système embarqué.",
+      "Sur iVeges, j’ai relié une application mobile à un système d’irrigation : elle permet de consulter les capteurs, les arrosages et les alertes. iVeges est un projet d’irrigation pilotée par des capteurs. J’y ai travaillé sur l’application mobile et les échanges avec le système embarqué.",
     tech: ["Flutter", "ESP32", "Arduino", "NRF24L01", "C++"],
     year: "2026",
     status: "live",
@@ -619,7 +626,7 @@ export const projects: Project[] = [
       results: [
         "Le système commande l’arrosage à partir des données des capteurs.",
         "L’application présente les mesures et l’historique des arrosages.",
-        "Le suivi peut se faire depuis le téléphone ; les économies d’eau restent à mesurer sur le terrain.",
+        "Le suivi peut se faire depuis le téléphone ; les économies d’eau restent à mesurer sur le terrain.",
       ],
       highlights: [
         "La logique floue permet de prendre en compte plusieurs conditions au lieu d’un seul seuil d’humidité.",
@@ -629,6 +636,8 @@ export const projects: Project[] = [
   },
   {
     slug: "gain",
+    client: "Gospel Activists International Network",
+    scope: ["Site en deux langues", "Formulaires", "Intégration des contenus"],
     role: "J’ai développé le site bilingue, les formulaires et l’intégration des contenus.",
     images: [
       {
@@ -637,7 +646,6 @@ export const projects: Project[] = [
     ],
     name: "GAIN",
     sector: "Vitrine • Association",
-    iconName: "Globe",
     description:
       "J’ai réalisé le site français-anglais de GAIN pour présenter le réseau et recueillir les contacts et les demandes de prière.",
     impact: "Le site est en ligne en français et en anglais.",

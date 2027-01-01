@@ -12,11 +12,10 @@ const email = (
   <a href="mailto:gajonedev@gmail.com">gajonedev@gmail.com</a>
 );
 
-export default async function PolitiqueConfidentialitePage() {
+export default function PolitiqueConfidentialitePage() {
   return (
     <>
       <PageHeader
-        kicker="Informations légales"
         title="Politique de confidentialité"
         description="Comment je traite les informations que vous me confiez."
       />
@@ -28,7 +27,7 @@ export default async function PolitiqueConfidentialitePage() {
             content: (
               <p>
                 Le formulaire de contact recueille les informations que vous
-                fournissez volontairement : nom, adresse email, type de projet
+                fournissez volontairement : nom, adresse email, type de projet
                 et message. Des données techniques limitées peuvent aussi être
                 traitées pour sécuriser le formulaire et mesurer le bon
                 fonctionnement du site.
@@ -40,7 +39,7 @@ export default async function PolitiqueConfidentialitePage() {
             title: "Utilisation des données",
             content: (
               <>
-                <p>J’utilise vos données personnelles pour :</p>
+                <p>J’utilise vos données personnelles pour :</p>
                 <ul>
                   <li>Répondre à vos demandes de contact</li>
                   <li>Vous envoyer des devis ou propositions commerciales</li>
@@ -98,7 +97,7 @@ export default async function PolitiqueConfidentialitePage() {
                 Les données sont accessibles uniquement à l&apos;éditeur du site
                 et aux prestataires techniques nécessaires à l&apos;hébergement,
                 à la sécurité et à l&apos;envoi du message. Certains de ces
-                prestataires peuvent traiter des données hors du Bénin ; leurs
+                prestataires peuvent traiter des données hors du Bénin ; leurs
                 propres garanties contractuelles et politiques de
                 confidentialité s&apos;appliquent alors.
               </p>
@@ -110,7 +109,7 @@ export default async function PolitiqueConfidentialitePage() {
             content: (
               <p>
                 Pour toute question concernant cette politique de
-                confidentialité, vous pouvez me contacter à l&apos;adresse :{" "}
+                confidentialité, vous pouvez me contacter à l&apos;adresse :{" "}
                 {email}
               </p>
             ),

@@ -15,8 +15,7 @@ import {
 } from "@/lib/acquisition";
 import { sendContact } from "@/app/actions/contact";
 import { useTheme } from "@/lib/use-theme";
-import GlowButton from "./GlowButton";
-import WhatsAppCta from "./WhatsAppCta";
+import WhatsAppButton from "./WhatsAppButton";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -110,26 +109,28 @@ export default function ContactForm({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className={`flex flex-col items-center justify-center gap-3 rounded-2xl border border-stroke bg-background-soft p-10 text-center ${className}`}
+        className={`grid gap-4 content-center justify-items-start ${className}`}
       >
-        <CheckCircle className="w-10 h-10 text-success" aria-hidden="true" />
-        <h2 className="font-semibold text-lg">Message envoyé !</h2>
-        <p className="text-foreground-muted text-sm">
-          Merci pour votre message. Je vous réponds dans les meilleurs délais
-          pour parler de votre projet.
+        <CheckCircle className="w-12 h-12 text-accent" strokeWidth={1.4} aria-hidden="true" />
+        <h2 className="t-2">Votre message est bien parti</h2>
+        <p className="lead">
+          Merci. Je vous réponds dans les meilleurs délais pour parler de votre projet.
         </p>
       </div>
     );
 
   const error = (field: keyof ContactInput) =>
     errors[field] && (
-      <span id={`${id}-${field}-error`} className="text-primary text-xs">
+      <span id={`${id}-${field}-error`} className="field-error">
         {errors[field]?.message}
       </span>
     );
-  const accessible = (field: keyof ContactInput) => ({
+  const control = (field: keyof ContactInput) => ({
+    id: `${id}-${field}`,
+    className: "input",
     "aria-invalid": !!errors[field],
     "aria-describedby": errors[field] ? `${id}-${field}-error` : undefined,
+    ...register(field),
   });
 
   return (
@@ -138,64 +139,30 @@ export default function ContactForm({
         submittedAt.current = Date.now();
         void handleSubmit(onSubmit)(event);
       }}
-      className={`grid gap-4 ${className}`}
+      className={`grid gap-6 ${className}`}
       noValidate
     >
-      <div>
-        <h2 className="font-semibold text-xl">Décrivez votre projet</h2>
-        <p className="mt-2 text-foreground-muted text-sm">
-          Expliquez-moi votre projet avec vos mots. Pas besoin d’avoir déjà
-          toutes les réponses.
+      <div className="gap-3 grid mb-2">
+        <h2 className="t-2">Décrivez votre projet</h2>
+        <p className="lead">
+          Avec vos mots. Vous n’avez pas besoin d’avoir déjà toutes les réponses.
         </p>
       </div>
-      <div className="gap-4 grid md:grid-cols-2">
-        <div className="gap-1 grid">
-          <label
-            htmlFor={`${id}-name`}
-            className="text-foreground-muted text-sm"
-          >
-            Nom complet
-          </label>
-          <input
-            id={`${id}-name`}
-            autoComplete="name"
-            className="input"
-            {...accessible("name")}
-            {...register("name")}
-          />
+      <div className="gap-6 grid md:grid-cols-2">
+        <div className="field">
+          <label htmlFor={`${id}-name`}>Nom complet</label>
+          <input autoComplete="name" {...control("name")} />
           {error("name")}
         </div>
-        <div className="gap-1 grid">
-          <label
-            htmlFor={`${id}-email`}
-            className="text-foreground-muted text-sm"
-          >
-            Adresse email
-          </label>
-          <input
-            id={`${id}-email`}
-            type="email"
-            autoComplete="email"
-            className="input"
-            {...accessible("email")}
-            {...register("email")}
-          />
+        <div className="field">
+          <label htmlFor={`${id}-email`}>Adresse email</label>
+          <input type="email" autoComplete="email" {...control("email")} />
           {error("email")}
         </div>
       </div>
-      <div className="gap-1 grid">
-        <label
-          htmlFor={`${id}-projectType`}
-          className="text-foreground-muted text-sm"
-        >
-          Service souhaité
-        </label>
-        <select
-          id={`${id}-projectType`}
-          className="input"
-          {...accessible("projectType")}
-          {...register("projectType")}
-        >
+      <div className="field">
+        <label htmlFor={`${id}-projectType`}>Service souhaité</label>
+        <select {...control("projectType")}>
           <option value="">Choisir un service</option>
           {contactServices.map((item) => (
             <option key={item.value} value={item.value}>
@@ -205,37 +172,21 @@ export default function ContactForm({
         </select>
         {error("projectType")}
       </div>
-      <div className="gap-1 grid">
-        <label
-          htmlFor={`${id}-message`}
-          className="text-foreground-muted text-sm"
-        >
-          Votre besoin
-        </label>
+      <div className="field">
+        <label htmlFor={`${id}-message`}>Votre besoin</label>
         <textarea
-          id={`${id}-message`}
-          placeholder="Quel problème souhaitez-vous résoudre ? Qui utilisera le produit ?"
-          rows={4}
-          className="textarea"
-          {...accessible("message")}
-          {...register("message")}
+          placeholder="Que voulez-vous rendre possible ? Qui utilisera le logiciel ?"
+          rows={5}
+          {...control("message")}
         />
         {error("message")}
       </div>
-      <div className="gap-4 grid md:grid-cols-2">
-        <div className="gap-1 grid">
-          <label
-            htmlFor={`${id}-budget`}
-            className="text-foreground-muted text-sm"
-          >
-            Budget indicatif (facultatif)
+      <div className="gap-6 grid md:grid-cols-2">
+        <div className="field">
+          <label htmlFor={`${id}-budget`}>
+            Budget indicatif <span className="field-hint">(facultatif)</span>
           </label>
-          <select
-            id={`${id}-budget`}
-            className="input"
-            {...accessible("budget")}
-            {...register("budget")}
-          >
+          <select {...control("budget")}>
             <option value="">À définir</option>
             <option value="moins-650k">Moins de 650 000 FCFA</option>
             <option value="650k-1m">650 000 à 1 000 000 FCFA</option>
@@ -244,19 +195,11 @@ export default function ContactForm({
           </select>
           {error("budget")}
         </div>
-        <div className="gap-1 grid">
-          <label
-            htmlFor={`${id}-deadline`}
-            className="text-foreground-muted text-sm"
-          >
-            Échéance (facultative)
+        <div className="field">
+          <label htmlFor={`${id}-deadline`}>
+            Échéance <span className="field-hint">(facultative)</span>
           </label>
-          <select
-            id={`${id}-deadline`}
-            className="input"
-            {...accessible("deadline")}
-            {...register("deadline")}
-          >
+          <select {...control("deadline")}>
             <option value="">À définir</option>
             <option value="1-mois">Dans le mois</option>
             <option value="1-3-mois">Dans 1 à 3 mois</option>
@@ -291,39 +234,37 @@ export default function ContactForm({
           />
         </div>
       ) : (
-        <p className="text-foreground-muted text-sm" role="status">
-          Le formulaire est momentanément indisponible. Contactez-moi
-          directement sur WhatsApp.
+        <p className="text-soft" role="status">
+          Le formulaire est momentanément indisponible. Contactez-moi directement sur WhatsApp.
         </p>
       )}
       {serverError && (
-        <p className="text-error text-sm" role="alert">
+        <p className="field-error" role="alert">
           {serverError}
         </p>
       )}
-      <p className="text-foreground-muted text-xs leading-relaxed">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <button type="submit" disabled={isSubmitting || !SITE_KEY || !token} className="btn">
+          <span aria-hidden="true" className="btn-dot" />
+          {isSubmitting ? (
+            <>
+              <Loader className="animate-spin btn-icon" aria-hidden="true" />
+              Envoi…
+            </>
+          ) : (
+            "Envoyer ma demande"
+          )}
+        </button>
+        {(!SITE_KEY || serverError) && (
+          <WhatsAppButton label="M’écrire sur WhatsApp" look="quiet" />
+        )}
+      </div>
+      <p className="note">
         J’utilise ces informations pour vous répondre.{" "}
-        <Link href="/politique-confidentialite" className="underline">
-          Confidentialité
+        <Link href="/politique-confidentialite" className="inline-link">
+          Politique de confidentialité
         </Link>
       </p>
-      <GlowButton
-        type="submit"
-        disabled={isSubmitting || !SITE_KEY || !token}
-        className="w-fit"
-      >
-        {isSubmitting ? (
-          <>
-            <Loader className="w-4 h-4 animate-spin" />
-            Envoi…
-          </>
-        ) : (
-          "Envoyer ma demande"
-        )}
-      </GlowButton>
-      {(!SITE_KEY || serverError) && (
-        <WhatsAppCta label="Me contacter sur WhatsApp" />
-      )}
     </form>
   );
 }

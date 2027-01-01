@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 /*
- * Sticky summary of an article: the section being read lights up on the
- * rail. Plain anchor links, so it works the same without JavaScript.
+ * Summary of an article. The ball stands next to the section being read.
+ * Plain anchor links, so it works the same without JavaScript.
  */
 export default function TableOfContents({
   headings,
@@ -38,16 +38,11 @@ export default function TableOfContents({
 
   return (
     <nav aria-label={label} className="toc">
-      <p className="toc-title">Sommaire</p>
-      <ol className="toc-list">
-        {headings.map((heading, index) => (
+      <p className="mb-3 t-4">Sommaire</p>
+      <ol>
+        {headings.map((heading) => (
           <li key={heading.id}>
-            <a
-              href={`#${heading.id}`}
-              className="toc-link"
-              aria-current={active === heading.id ? "location" : undefined}
-            >
-              <span className="toc-num">{String(index + 1).padStart(2, "0")}</span>
+            <a href={`#${heading.id}`} aria-current={active === heading.id ? "location" : undefined}>
               {heading.text}
             </a>
           </li>

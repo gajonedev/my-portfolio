@@ -3,9 +3,8 @@
 import { toggleTheme } from "@/lib/theme";
 import { useTheme } from "@/lib/use-theme";
 
-// Sun at night, crescent by day: the icon shows the theme a click leads to.
-// Both are the same disc, drawn from CSS (.theme-toggle), so the right one is
-// there on the first paint.
+// Sun by day, moon at night. Both are the same disc, the dot of the logo, drawn
+// from CSS (.theme-toggle) so the right one is there on the first paint.
 export default function ThemeToggle({ className = "" }: { className?: string }) {
   const label =
     useTheme() === "light" ? "Passer au thème sombre" : "Passer au thème clair";
@@ -22,7 +21,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
           y: rect.top + rect.height / 2,
         });
       }}
-      className={`theme-toggle ${className}`}
+      className={`round-button theme-toggle ${className}`}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <mask id="theme-toggle-mask">
@@ -34,7 +33,6 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
           cx="12"
           cy="12"
           r="8"
-          fill="currentColor"
           mask="url(#theme-toggle-mask)"
         />
         <path

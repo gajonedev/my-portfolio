@@ -1,64 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  m,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
 import { contactHref, serviceFromPath } from "@/lib/acquisition";
-import Container from "./Container";
-import PillButton from "./home/PillButton";
-import LogoMark from "./ui/LogoMark";
-import ThemeToggle from "./ui/ThemeToggle";
+import { navLinks } from "@/data";
+import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
-import { navLinks, siteConfig } from "@/data";
+import Button from "./ui/Button";
+import ThemeToggle from "./ui/ThemeToggle";
 
-// Desktop: every page except Accueil (the logo) and Contact (the button).
+// Every page except Accueil (the logo) and Contact (the button).
 const menuLinks = navLinks.slice(1, 6);
+
+export const isCurrent = (pathname: string, href: string) =>
+  pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
 // The open menu owns one history entry, so the phone's back button closes it
 // instead of leaving the page. Every other way of closing pops that entry.
-const MENU_STATE = "ngMenu";
+const MENU_STATE = "gajoneMenu";
 const menuInHistory = () =>
   typeof window !== "undefined" && Boolean(window.history.state?.[MENU_STATE]);
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [menu, setMenu] = useState<"closed" | "open" | "closing">("closed");
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const pendingHref = useRef<string | null>(null);
-  const { scrollY } = useScroll();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const contextualContact = contactHref(serviceFromPath(pathname), pathname);
+  const contact = contactHref(serviceFromPath(pathname), pathname);
+  const isOpen = menu === "open";
 
-  // Hide on scroll down, show on scroll up
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    setHidden(latest > previous && latest > 120);
-    setScrolled(latest > 12);
-  });
+  // Gone while reading down, back as soon as the page goes up.
+  useEffect(() => {
+    let previous = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - previous) < 6) return;
+      setHidden(y > previous && y > 160);
+      previous = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const close = useCallback(() => setMenu((state) => (state === "open" ? "closing" : state)), []);
 
   const openMenu = (button: HTMLButtonElement) => {
     const rect = button.getBoundingClientRect();
     setOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-    setIsOpen(true);
+    setMenu("open");
     // keep Next.js' own state on the entry, only flag it as the menu
     window.history.pushState({ ...window.history.state, [MENU_STATE]: true }, "");
   };
 
   // Cross, Escape, resize: going back closes the menu (popstate below).
-  const closeMenu = () => {
+  const leaveMenu = useCallback(() => {
     if (menuInHistory()) window.history.back();
-    else setIsOpen(false);
-  };
+    else close();
+  }, [close]);
 
   // A link: leave the menu entry first, then navigate, so the history keeps
   // no trace of the menu.
@@ -67,7 +73,7 @@ export default function Header() {
       pendingHref.current = href;
       window.history.back();
     } else {
-      setIsOpen(false);
+      close();
       router.push(href);
     }
   };
@@ -83,27 +89,33 @@ export default function Header() {
   useEffect(() => {
     if (!isOpen) return;
     const onPop = () => {
-      setIsOpen(false);
+      close();
       const href = pendingHref.current;
       pendingHref.current = null;
       if (href) router.push(href);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, [isOpen, router]);
+  }, [isOpen, router, close]);
+
+  // The closing circle removes the menu when it ends; this is the safety net.
+  useEffect(() => {
+    if (menu !== "closing") return;
+    const timer = setTimeout(() => setMenu("closed"), 650);
+    return () => clearTimeout(timer);
+  }, [menu]);
 
   // Move focus into the menu, trap Tab and restore focus when it closes.
   useEffect(() => {
     if (!isOpen) return;
     const previousOverflow = document.body.style.overflow;
     const trigger = triggerRef.current;
-    const main = document.getElementById("main-content");
-    const header = trigger?.closest("header");
-    const footer = document.querySelector("footer");
-    const floating = document.querySelector("[data-floating-whatsapp]");
-    const background = [main, header, footer, floating].filter(
-      (element): element is HTMLElement => element instanceof HTMLElement,
-    );
+    const background = [
+      document.getElementById("main-content"),
+      trigger?.closest("header"),
+      document.querySelector("footer"),
+      document.querySelector("[data-floating-whatsapp]"),
+    ].filter((element): element is HTMLElement => element instanceof HTMLElement);
     const previousInert = background.map((element) => element.inert);
     background.forEach((element) => {
       element.inert = true;
@@ -113,14 +125,11 @@ export default function Header() {
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        if (menuInHistory()) window.history.back();
-        else setIsOpen(false);
+        leaveMenu();
       }
       if (event.key !== "Tab") return;
       const focusable = Array.from(
-        dialogRef.current?.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex="0"]',
-        ) || [],
+        dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") || [],
       );
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -133,9 +142,7 @@ export default function Header() {
       }
     };
     const onResize = () => {
-      if (!window.matchMedia("(min-width: 1024px)").matches) return;
-      if (menuInHistory()) window.history.back();
-      else setIsOpen(false);
+      if (window.matchMedia("(min-width: 64rem)").matches) leaveMenu();
     };
     document.addEventListener("keydown", handleKey);
     window.addEventListener("resize", onResize);
@@ -148,109 +155,64 @@ export default function Header() {
       window.removeEventListener("resize", onResize);
       trigger?.focus();
     };
-  }, [isOpen]);
+  }, [isOpen, leaveMenu]);
 
   return (
     <>
-      <m.header
-        initial={{ y: 0 }}
-        animate={{ y: hidden ? "-110%" : "0%" }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="top-0 z-50 fixed inset-x-0 text-foreground"
+      <header
+        className="header"
+        data-hidden={hidden || undefined}
+        data-scrolled={scrolled || undefined}
       >
-        <div
-          data-scrolled={scrolled || undefined}
-          className={`header-bar transition-colors duration-300 ${
-            scrolled ? "bg-background/80 backdrop-blur-xl" : "bg-transparent"
-          }`}
-        >
-          <Container className="flex justify-between items-center py-4">
-            <Link href="/" className="group flex items-center gap-3">
-              <LogoMark />
-              <span className="flex flex-col leading-tight">
-                <span className="font-display font-semibold text-foreground text-sm">
-                  Néhémie Gandonou
-                </span>
-                <span className="max-[359px]:hidden font-body text-foreground-muted text-xs">
-                  {siteConfig.title}
-                </span>
-              </span>
-            </Link>
+        <div className="wrap header-bar">
+          <Link href="/" aria-label="gajone, accueil" className="logo">
+            <Logo />
+          </Link>
 
-            <nav className="hidden lg:flex items-center gap-1">
-              {menuLinks.map((link) => {
-                const active =
-                  pathname === link.href ||
-                  (link.href !== "/" && pathname.startsWith(`${link.href}/`));
-                return (
-                  <Link
-                    key={link.href}
-                    aria-current={active ? "page" : undefined}
-                    href={
-                      link.href === "/contact" ? contextualContact : link.href
-                    }
-                    className={`relative rounded-full px-4 py-2 font-body text-sm transition-colors ${
-                      active
-                        ? "text-foreground"
-                        : "text-foreground-muted hover:text-foreground"
-                    }`}
-                  >
-                    {active && (
-                      <m.span
-                        layoutId="nav-indicator"
-                        className="-z-10 absolute inset-0 bg-[color:var(--background-muted)] border-[color:var(--stroke-hover)] border rounded-full"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center gap-2 lg:gap-3">
-              <ThemeToggle />
-              <div className="hidden lg:block">
-                <PillButton href={contextualContact} className="pill-sm">
-                  Démarrer un projet
-                </PillButton>
-              </div>
-              <button
-                ref={triggerRef}
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls="mobile-navigation"
-                onClick={(event) => openMenu(event.currentTarget)}
-                className="lg:hidden burger"
-                aria-label="Ouvrir le menu"
+          <nav aria-label="Navigation principale" className="nav">
+            {menuLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
               >
-                <span aria-hidden="true" className="burger-lines">
-                  <span />
-                  <span />
-                </span>
-              </button>
-            </div>
-          </Container>
-        </div>
-      </m.header>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <MobileMenu
-            pathname={pathname}
-            contactHref={contextualContact}
-            origin={origin}
-            dialogRef={dialogRef}
-            onClose={closeMenu}
-            onNavigate={navigateFromMenu}
-          />
-        )}
-      </AnimatePresence>
+          <div className="flex items-center gap-1 lg:gap-3">
+            <ThemeToggle />
+            <Button href={contact} small className="max-lg:hidden">
+              Parler de mon projet
+            </Button>
+            <button
+              ref={triggerRef}
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
+              aria-label="Ouvrir le menu"
+              onClick={(event) => openMenu(event.currentTarget)}
+              className="lg:hidden -mr-2.5 round-button burger"
+            >
+              <span />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {menu !== "closed" && (
+        <MobileMenu
+          pathname={pathname}
+          contactHref={contact}
+          origin={origin}
+          closing={menu === "closing"}
+          dialogRef={dialogRef}
+          onClose={leaveMenu}
+          onClosed={() => setMenu("closed")}
+          onNavigate={navigateFromMenu}
+        />
+      )}
     </>
   );
 }

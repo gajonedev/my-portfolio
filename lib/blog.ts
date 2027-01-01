@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import html from "remark-html";
+import { typeset } from "./text";
 
 const postsDirectory = path.join(process.cwd(), "content/blog");
 
@@ -92,11 +93,11 @@ export function getAllPosts(): BlogPostMeta[] {
 
       return {
         slug,
-        title: data.title,
+        title: typeset(data.title),
         date: data.date,
         updated: data.updated,
         readTime: data.readTime,
-        summary: data.summary,
+        summary: typeset(data.summary),
         category: data.category,
         author: data.author,
         tags: data.tags || [],
@@ -119,16 +120,21 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       .use(html)
       .process(content);
     const { content: contentHtml, headings } = withHeadingIds(
-      processedContent.toString(),
+      // everything but the code samples
+      processedContent
+        .toString()
+        .split(/(<pre[\s\S]*?<\/pre>|<[^>]+>)/)
+        .map((part, index) => (index % 2 ? part : typeset(part)))
+        .join(""),
     );
 
     return {
       slug,
-      title: data.title,
+      title: typeset(data.title),
       date: data.date,
       updated: data.updated,
       readTime: data.readTime,
-      summary: data.summary,
+      summary: typeset(data.summary),
       category: data.category,
       author: data.author,
       tags: data.tags || [],

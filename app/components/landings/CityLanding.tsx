@@ -1,33 +1,27 @@
-import { serializeJsonLd } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import Container from "../Container";
-import SectionWrapper from "../layout/SectionWrapper";
-import FaqList from "../ui/FaqList";
-import FinalCta from "../ui/FinalCta";
-import PageHeader from "../PageHeader";
-import WhatsAppPill from "../ui/WhatsAppPill";
-import Image from "next/image";
 import {
-  getIcon,
-  MapPin,
-  CheckCircle,
-  ChevronRight,
-  Search,
-  Clock,
-  Smartphone,
-} from "@/lib/icons";
-import {
-  localServices,
-  localAdvantages,
   aboutGuarantees,
+  cityFullSlug,
+  contactInfo,
+  getCityBySlug,
+  localAdvantages,
+  localServices,
+  pricingTiers,
   projects,
   siteConfig,
-  contactInfo,
-  cityFullSlug,
-  getCityBySlug,
   type LocalCity,
 } from "@/data";
+import { serializeJsonLd } from "@/lib/seo";
+import PageHeader from "../PageHeader";
+import Button, { MoreLink } from "../ui/Button";
+import FaqList from "../ui/FaqList";
+import FinalCta from "../ui/FinalCta";
+import Portrait from "../ui/Portrait";
+import ProjectTile from "../ui/ProjectTile";
+import Rows from "../ui/Rows";
+import SectionHeading from "../ui/SectionHeading";
+import Steps from "../ui/Steps";
+import WhatsAppButton from "../ui/WhatsAppButton";
 
 const proofSlugsByCity: Record<string, string[]> = {
   cotonou: ["archiform", "weman-lms", "afcom"],
@@ -48,24 +42,41 @@ const proofSlugsByCity: Record<string, string[]> = {
   come: ["archiform", "afcom", "weman-lms"],
 };
 
-const visitorProblems = [
+const needs = [
   {
-    icon: Search,
-    title: "Vous voulez être plus facile à trouver ?",
+    title: "Être plus facile à trouver",
     description:
-      "Je peux vous aider à présenter votre activité, vos services et les moyens de vous joindre sur le web.",
+      "Je vous aide à présenter votre activité, vos services et les moyens de vous joindre sur le web.",
   },
   {
-    icon: Clock,
-    title: "Vous répétez les mêmes tâches chaque jour ?",
+    title: "Arrêter de répéter les mêmes tâches",
     description:
-      "Si vos commandes, vos inscriptions ou vos stocks deviennent difficiles à suivre, je peux développer un outil pour les regrouper.",
+      "Si vos commandes, vos inscriptions ou vos stocks deviennent difficiles à suivre, je les réunis dans un seul outil.",
   },
   {
-    icon: Smartphone,
-    title: "Vous avez besoin d’un outil utilisable sur le terrain ?",
+    title: "Travailler depuis le terrain",
     description:
-      "Nous pouvons prévoir une utilisation sur téléphone, des fonctions hors ligne ou les moyens de paiement adaptés à vos clients.",
+      "Nous prévoyons une utilisation sur téléphone, des fonctions hors ligne ou les moyens de paiement de vos clients.",
+  },
+];
+
+const course = [
+  {
+    title: "On échange",
+    description: "Vous m’expliquez votre activité, ce qui vous manque et le résultat attendu.",
+  },
+  {
+    title: "Je prépare le plan et le devis",
+    description: "Je détaille les fonctions prévues, le prix et le calendrier.",
+  },
+  {
+    title: "Vous suivez le développement",
+    description: "Je vous montre les avancées. Vous validez chaque étape importante.",
+  },
+  {
+    title: "Je vous accompagne",
+    description:
+      "Je mets l’outil en ligne, je vous forme et je reste disponible après la livraison.",
   },
 ];
 
@@ -157,430 +168,188 @@ export default function CityLanding({ city }: { city: LocalCity }) {
       />
 
       <PageHeader
-        kicker={`${city.name}, ${city.department}`}
         title={`Développeur Web & Mobile à ${city.name}`}
-        description={`Je développe votre plateforme web ou votre application mobile pour votre activité à ${city.name}.`}
+        description={`Je conçois et je développe la plateforme web ou l’application mobile de votre activité à ${city.name}, de bout en bout.`}
         breadcrumbs={[
           { label: "Accueil", href: "/" },
           { label: "Développeur Web au Bénin", href: "/developpeur-web-benin" },
           { label: city.name },
         ]}
-      />
+        piece="ville"
+      >
+        <div className="flex flex-wrap gap-3 mt-2">
+          <WhatsAppButton
+            label="Parler de mon projet"
+            message={`Bonjour Néhémie, j’ai un projet à ${city.name}. Voici mon besoin :`}
+          />
+          <Button href="/projects" look="quiet">
+            Voir mes projets
+          </Button>
+        </div>
+      </PageHeader>
 
-      <SectionWrapper variant="light" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* Promesse et premier passage à l'action */}
-          <section className="gap-8 grid lg:grid-cols-[1.4fr_0.8fr] items-start">
-            <div>
-              <p className="ed-kicker">
-                <span aria-hidden="true" className="ed-kicker-line" />
-                Votre projet, depuis la première idée
+      <section className="leaf leaf-sheet">
+        <div className="gap-20 md:gap-28 grid wrap">
+          <div className="items-start gap-12 lg:gap-24 grid lg:grid-cols-[1fr_1.35fr]">
+            <h2 data-reveal className="t-2">
+              Je vous accompagne à {city.name}
+            </h2>
+            <div data-reveal className="prose">
+              {city.intro.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+          <div className="gap-10 grid">
+            <SectionHeading title={`Ce que je peux mettre en place à ${city.name}`} />
+            <Rows items={city.opportunities} />
+          </div>
+        </div>
+      </section>
+
+      <section className="leaf">
+        <div className="gap-12 md:gap-16 grid wrap">
+          <SectionHeading
+            title="De quoi avez-vous besoin ?"
+            text="Avant de parler de technologie, j’aimerais comprendre ce que vous voulez rendre plus simple pour votre équipe ou vos clients."
+          />
+          <ul className="gap-5 grid md:grid-cols-3">
+            {needs.map((need) => (
+              <li key={need.title} data-reveal className="content-start gap-3 grid p-7 md:p-9 card">
+                <h3 className="t-3">{need.title}</h3>
+                <p className="text-soft">{need.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="leaf leaf-sheet">
+        <div className="gap-20 md:gap-28 grid wrap">
+          <div className="gap-12 grid">
+            <SectionHeading
+              title="Des projets déjà développés"
+              text={`Des besoins proches de ceux des entreprises et des organisations de ${city.name}.`}
+              action={<MoreLink href="/projects">Tous les projets</MoreLink>}
+            />
+            <div className="gap-x-10 gap-y-12 grid md:grid-cols-2">
+              {proofProjects.map((project) => (
+                <ProjectTile key={project.slug} project={project} />
+              ))}
+            </div>
+          </div>
+          <div className="gap-10 grid">
+            <SectionHeading title={`Mes services à ${city.name}`} />
+            <Rows
+              items={localServices.map((service) => ({
+                title: service.title,
+                description: service.description,
+                href: service.slug && `/services/${service.slug}`,
+                aside:
+                  service.slug &&
+                  `dès ${pricingTiers.find((tier) => tier.serviceSlug === service.slug)?.priceFrom}`,
+              }))}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="leaf deep">
+        <div className="items-center gap-14 lg:gap-24 grid lg:grid-cols-[22rem_1fr] wrap">
+          <div data-reveal className="max-lg:max-w-72">
+            <Portrait sizes="(min-width: 64rem) 22rem, 72vw" />
+          </div>
+          <div data-reveal className="justify-items-start gap-7 grid">
+            <h2 className="t-2">Je suis Néhémie Gandonou</h2>
+            <p className="max-w-2xl lead">
+              Développeur de logiciels béninois, je vous accompagne moi-même du premier échange à la mise
+              en service. J’ai plus de 4 ans d’expérience et plus de 15 projets livrés. Mon rôle est
+              de comprendre votre activité, puis de développer l’outil dont elle a besoin.
+            </p>
+            <ul className="dots">
+              {aboutGuarantees.slice(0, 3).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <MoreLink href="/about">Mon parcours</MoreLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="leaf leaf-sheet">
+        <div className="gap-20 md:gap-28 grid wrap">
+          <div className="items-start gap-12 lg:gap-24 grid lg:grid-cols-[1fr_1.4fr]">
+            <div data-reveal className="justify-items-start gap-6 grid lg:top-32 lg:sticky">
+              <h2 className="t-2">Comment le projet se déroule</h2>
+              <p className="text-soft">
+                Un site de présentation commence à 170 000 FCFA. Les applications sont chiffrées
+                selon le besoin, avant de commencer.
               </p>
-              <h2 className="mt-5 max-w-3xl ed-h2 is-lg">
-                Construisons l’outil dont votre activité a besoin
-              </h2>
-              <p className="mt-4 max-w-2xl text-foreground-muted leading-relaxed">
-                Plateforme web ou application mobile : dites-moi ce que vos
-                utilisateurs doivent pouvoir faire. Je vous propose les
-                fonctionnalités à développer, un budget et un calendrier.
-              </p>
-              <div className="flex flex-wrap items-center gap-x-8 gap-y-4 mt-7">
-                <WhatsAppPill
-                  label="Décrire mon projet"
-                  message={`Bonjour Néhémie, j'ai un projet à ${city.name}. Voici mon besoin :`}
-                />
-                <Link href="/projects" className="pill-ghost">
-                  <span className="pill-ghost-label">Voir mes réalisations</span>
-                  <ArrowUpRight aria-hidden="true" className="w-4 h-4 pill-ghost-arrow" />
-                </Link>
+              <MoreLink href="/tarifs">Consulter les tarifs</MoreLink>
+            </div>
+            <div data-reveal>
+              <Steps items={course} />
+            </div>
+          </div>
+
+          <div className="gap-10 grid">
+            <SectionHeading title={`Votre activité à ${city.name}`} />
+            <div className="gap-10 lg:gap-24 grid md:grid-cols-2">
+              <div data-reveal className="content-start gap-5 grid">
+                <h3 className="t-4">Repères locaux</h3>
+                <ul className="dots">
+                  {city.anchors.map((anchor) => (
+                    <li key={anchor}>{anchor}</li>
+                  ))}
+                </ul>
+              </div>
+              <div data-reveal className="content-start gap-5 grid">
+                <h3 className="t-4">Travailler avec un développeur béninois</h3>
+                <ul className="dots">
+                  {localAdvantages.slice(0, 4).map((advantage) => (
+                    <li key={advantage}>{advantage}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <div className="p-6 card">
-              <p className="font-semibold text-foreground">
-                Dès le premier échange
-              </p>
-              <ul className="flex flex-col gap-3 mt-4">
-                {aboutGuarantees.slice(0, 3).map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm">
-                    <CheckCircle className="mt-0.5 w-4 h-4 text-primary shrink-0" />
-                    <span className="text-foreground-muted">{item}</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="leaf">
+        <div className="gap-20 md:gap-28 grid wrap">
+          <div className="items-start gap-10 lg:gap-24 grid lg:grid-cols-[1fr_1.6fr]">
+            <h2 data-reveal className="lg:top-32 lg:sticky t-2">
+              Vos questions, à {city.name}
+            </h2>
+            <FaqList items={city.faq} />
+          </div>
+
+          {nearbyCities.length > 0 && (
+            <div className="gap-8 grid">
+              <SectionHeading
+                title={`Autour de ${city.name}`}
+                action={<MoreLink href="/developpeur-web-benin">Partout au Bénin</MoreLink>}
+              />
+              <ul className="gap-x-10 grid sm:grid-cols-2 lg:grid-cols-3">
+                {nearbyCities.map((nearby) => (
+                  <li key={nearby.slug}>
+                    <Link href={`/${cityFullSlug(nearby)}`} className="place">
+                      <span className="t-4">Développeur web à {nearby.name}</span>
+                      <span className="note">{nearby.tagline}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </section>
-
-          {/* Problèmes vécus par le visiteur */}
-          <section>
-            <h2 className="ed-h2">
-              Est-ce que vous vous reconnaissez ?
-            </h2>
-            <p className="mt-2 text-foreground-muted">
-              Avant de parler de technologie, j’aimerais comprendre ce que vous
-              souhaitez simplifier pour votre équipe ou vos clients.
-            </p>
-            <div className="gap-4 grid md:grid-cols-3 mt-6">
-              {visitorProblems.map(({ icon: Icon, title, description }) => (
-                <div
-                  key={title}
-                  className="p-5 card"
-                >
-                  <Icon className="w-6 h-6 text-primary" />
-                  <h3 className="mt-4 font-semibold text-foreground">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-foreground-muted text-sm leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-        </Container>
-      </SectionWrapper>
-
-      <SectionWrapper variant="dark" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* Introduction */}
-          <section className="max-w-3xl">
-            <h2 className="ed-h2">
-              Je vous accompagne à {city.name}
-            </h2>
-            {city.intro.map((paragraph) => (
-              <p
-                key={paragraph.slice(0, 40)}
-                className="mt-4 text-foreground-muted leading-relaxed"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </section>
-
-          {/* Solutions locales */}
-          <section>
-            <h2 className="mb-3 ed-h2">
-              Ce que je peux mettre en place à {city.name}
-            </h2>
-            <p className="mb-6 text-foreground-muted text-sm">
-              Voici quelques usages que nous pouvons envisager pour votre
-              activité à {city.name} :
-            </p>
-            <div className="gap-4 grid md:grid-cols-2">
-              {city.opportunities.map((opportunity) => {
-                const Icon = getIcon(opportunity.iconName);
-                return (
-                  <div
-                    key={opportunity.title}
-                    className="flex gap-4 p-5 card"
-                  >
-                    <div className="line-item-icon shrink-0">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground">
-                        {opportunity.title}
-                      </h3>
-                      <p className="mt-1 text-foreground-muted text-sm">
-                        {opportunity.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Preuves */}
-          <section>
-            <h2 className="ed-h2">
-              Des projets qui répondent à des problèmes concrets
-            </h2>
-            <p className="mt-2 text-foreground-muted">
-              Voici comment j&apos;aborde des besoins proches de ceux rencontrés
-              par les entreprises et organisations de {city.name}.
-            </p>
-            <div className="gap-4 grid md:grid-cols-2 mt-6">
-              {proofProjects.map((project) => {
-                const Icon = getIcon(project.iconName);
-                return (
-                  <Link
-                    key={project.slug}
-                    href={`/projects/${project.slug}`}
-                    className="group p-6 card-interactive"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="line-item-icon shrink-0">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-foreground group-hover:text-primary transition">
-                          {project.name}
-                        </h3>
-                        <p className="text-foreground-muted text-xs">
-                          {project.sector}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-4 text-foreground-muted text-sm leading-relaxed">
-                      {project.impact ?? project.description}
-                    </p>
-                    <span className="inline-flex items-center gap-1 mt-4 font-medium text-primary text-sm">
-                      Voir le projet <ChevronRight className="w-4 h-4" />
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-
-        </Container>
-      </SectionWrapper>
-
-      <SectionWrapper variant="light" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* Présentation */}
-          <section className="gap-8 grid md:grid-cols-[160px_1fr] items-center p-7 card">
-            <Image
-              src="/portrait.webp"
-              alt="Néhémie Gandonou, développeur web et mobile au Bénin"
-              width={160}
-              height={160}
-              className="rounded-2xl w-32 md:w-40 h-32 md:h-40 object-cover"
-            />
-            <div>
-              <p className="ed-kicker">
-                <span aria-hidden="true" className="ed-kicker-line" />
-                Votre interlocuteur
-              </p>
-              <h2 className="mt-4 ed-h2">
-                Je suis Néhémie Gandonou
-              </h2>
-              <p className="mt-3 text-foreground-muted leading-relaxed">
-                Développeur web et mobile béninois, je vous accompagne moi-même
-                du premier échange à la mise en ligne. J&apos;ai plus de 4 ans
-                d&apos;expérience et plus de 15 projets livrés. Mon rôle est de
-                comprendre votre activité, puis de construire l&apos;outil dont
-                vous avez réellement besoin.
-              </p>
-              <Link href="/about" className="mt-5 pill-ghost">
-                <span className="pill-ghost-label">En savoir plus sur mon parcours</span>
-                <ArrowUpRight aria-hidden="true" className="w-4 h-4 pill-ghost-arrow" />
-              </Link>
-            </div>
-          </section>
-
-          {/* Déroulement et budget */}
-          <section>
-            <h2 className="ed-h2">
-              Comment le projet se déroule
-            </h2>
-            <div className="mt-10 process" data-process>
-              <div aria-hidden="true" className="process-line">
-                <span className="process-line-fill" />
-              </div>
-              <ol className="process-steps">
-                {[
-                [
-                  "1",
-                  "On échange",
-                  "Vous m'expliquez votre activité, le problème et le résultat attendu.",
-                ],
-                [
-                  "2",
-                  "Je prépare le devis",
-                  "Je détaille les fonctions prévues, le prix et le calendrier.",
-                ],
-                [
-                  "3",
-                  "Vous suivez",
-                  "Je vous montre les avancées. Vous validez chaque étape importante.",
-                ],
-                [
-                  "4",
-                  "Je vous accompagne",
-                  "Je mets l'outil en ligne, vous forme et reste disponible après la livraison.",
-                ],
-              ].map(([number, title, description]) => (
-                  <li key={number} className="process-step" data-step>
-                    <span aria-hidden="true" className="process-dot" />
-                    <span className="font-mono text-primary text-xs">
-                      Étape {number}
-                    </span>
-                    <h3 className="font-display font-medium text-foreground text-xl tracking-[-0.01em]">
-                      {title}
-                    </h3>
-                    <p className="text-foreground-muted text-sm leading-relaxed">
-                      {description}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="mt-12 h-auto! tier is-main">
-              <div className="z-10 relative flex sm:flex-row flex-col sm:justify-between sm:items-center gap-5 p-6 md:p-8">
-              <div>
-                <p className="font-semibold text-foreground">
-                  Un budget annoncé avant de commencer
-                </p>
-                <p className="mt-1 text-foreground-muted text-sm">
-                  Site vitrine à partir de 170 000 FCFA. Les applications sont
-                  chiffrées selon le besoin.
-                </p>
-              </div>
-              <Link href="/tarifs" className="btn-secondary shrink-0">
-                Consulter les tarifs
-              </Link>
-              </div>
-            </div>
-          </section>
-
-        </Container>
-      </SectionWrapper>
-
-      <SectionWrapper variant="dark" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* Services */}
-          <section>
-            <h2 className="mb-8 ed-h2">
-              Services disponibles à {city.name}
-            </h2>
-            <div className="gap-4 grid md:grid-cols-2">
-              {localServices.map((service) => {
-                const Icon = getIcon(service.iconName);
-                const card = (
-                  <>
-                    <div className="line-item-icon shrink-0">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground">
-                        {service.title}
-                      </h3>
-                      <p className="mt-1 text-foreground-muted text-sm">
-                        {service.description}
-                      </p>
-                    </div>
-                  </>
-                );
-                return service.slug ? (
-                  <Link
-                    key={service.title}
-                    href={`/services/${service.slug}`}
-                    className="flex gap-4 p-5 card-interactive"
-                  >
-                    {card}
-                  </Link>
-                ) : (
-                  <div
-                    key={service.title}
-                    className="flex gap-4 p-5 card"
-                  >
-                    {card}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Ancrage local */}
-          <section className="p-8 card">
-            <h2 className="mb-8 ed-h2">
-              Votre activité à {city.name}
-            </h2>
-            <div className="gap-8 grid md:grid-cols-2">
-              <div>
-                <h3 className="mb-3 font-medium text-foreground text-sm uppercase tracking-wider">
-                  Repères locaux
-                </h3>
-                <ul className="flex flex-col gap-2.5">
-                  {city.anchors.map((anchor) => (
-                    <li key={anchor} className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 w-4 h-4 text-primary shrink-0" />
-                      <span className="text-foreground-muted text-sm">
-                        {anchor}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-3 font-medium text-foreground text-sm uppercase tracking-wider">
-                  Pourquoi un développeur béninois
-                </h3>
-                <ul className="flex flex-col gap-2.5">
-                  {localAdvantages.slice(0, 4).map((advantage) => (
-                    <li key={advantage} className="flex items-start gap-3">
-                      <CheckCircle className="mt-0.5 w-4 h-4 text-primary shrink-0" />
-                      <span className="text-foreground-muted text-sm">
-                        {advantage}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-
-        </Container>
-      </SectionWrapper>
-
-      <SectionWrapper variant="light" className="py-16 md:py-24">
-        <Container className="gap-16 grid">
-          {/* FAQ */}
-          <section>
-            <h2 className="mb-8 ed-h2">
-              Questions fréquentes, {city.name}
-            </h2>
-            <FaqList items={city.faq} />
-          </section>
-
-          {/* Villes voisines, maillage interne */}
-          {nearbyCities.length > 0 && (
-            <section>
-              <h2 className="mb-8 ed-h2">
-                J&apos;interviens aussi près de {city.name}
-              </h2>
-              <div className="gap-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-                {nearbyCities.map((nearby) => (
-                  <Link
-                    key={nearby.slug}
-                    href={`/${cityFullSlug(nearby)}`}
-                    className="group flex items-center gap-3 p-4 card-interactive"
-                  >
-                    <MapPin className="w-5 h-5 text-primary shrink-0" />
-                    <div>
-                      <p className="font-medium text-foreground group-hover:text-primary transition">
-                        Développeur web à {nearby.name}
-                      </p>
-                      <p className="text-foreground-muted text-xs">
-                        {nearby.tagline}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-              <p className="mt-4 text-foreground-muted text-sm">
-                Retrouvez toutes les villes sur la page{" "}
-                <Link
-                  href="/developpeur-web-benin"
-                  className="text-primary underline underline-offset-2 decoration-primary/50 hover:decoration-primary"
-                >
-                  développeur web au Bénin
-                </Link>
-                .
-              </p>
-            </section>
           )}
-
-        </Container>
-      </SectionWrapper>
+        </div>
+      </section>
 
       <FinalCta
         title={`Un projet à ${city.name} ?`}
-        text="Décrivez-moi votre activité et ce que vous souhaitez simplifier."
-        whatsappLabel="Discuter de mon projet"
-        whatsappMessage={`Bonjour Néhémie, j'ai un projet à ${city.name} et j'aimerais en discuter avec vous.`}
+        text="Décrivez-moi votre activité et ce que vous aimeriez rendre plus simple."
+        whatsappMessage={`Bonjour Néhémie, j’ai un projet à ${city.name} et j’aimerais en discuter avec vous.`}
         secondary={{ href: "/contact", label: "Demander un devis" }}
       />
     </>

@@ -88,7 +88,7 @@ export const pricingTiers: PricingTier[] = [
       "Préparation et accompagnement pour la soumission aux stores",
     ],
     optionsNote:
-      "Paiement Mobile Money : à prévoir dans le devis selon votre besoin.",
+      "Paiement Mobile Money : à prévoir dans le devis selon votre besoin.",
     idealFor: "Startups, commerces, services de livraison, fintech",
   },
   {
@@ -98,9 +98,9 @@ export const pricingTiers: PricingTier[] = [
     priceNote: "1 200 000 à 4 000 000 FCFA selon le périmètre du produit",
     delay: "6 à 10 semaines",
     description:
-      "Je vous aide à lancer votre service en ligne : comptes clients, abonnements et tableau de bord.",
+      "Je vous aide à lancer votre service en ligne : comptes clients, abonnements et tableau de bord.",
     includes: [
-      "Architecture capable d'accueillir plusieurs organisations",
+      "Architecture capable d’accueillir plusieurs organisations",
       "Authentification, rôles, abonnements",
       "Dashboard et analytics",
       "API documentée",
@@ -122,7 +122,7 @@ export const pricingTiers: PricingTier[] = [
       "Audit SEO et indexation",
       "Revue du code et de la sécurité",
       "Rapport clair et hiérarchisé",
-      "Plan d'action chiffré",
+      "Plan d’action chiffré",
     ],
     idealFor:
       "Toute entreprise dont le site est lent, invisible ou vieillissant",
@@ -147,7 +147,7 @@ export const priceFactors = [
   {
     title: "Les outils à connecter",
     description:
-      "Paiements, SMS, cartographie ou logiciel existant : chaque connexion demande du travail et des vérifications. Je les détaille dans le devis.",
+      "Paiements, SMS, cartographie ou logiciel existant : chaque connexion demande du travail et des vérifications. Je les détaille dans le devis.",
   },
   {
     title: "Les textes et les images",
@@ -163,27 +163,27 @@ export const priceFactors = [
 
 export const pricingFaq: PricingFaq[] = [
   {
-    question: "Pourquoi afficher des fourchettes et pas des prix fixes ?",
+    question: "Pourquoi afficher des fourchettes et pas des prix fixes ?",
     answer:
       "Parce qu’une application avec quelques écrans et une plateforme pour plusieurs équipes ne demandent pas le même travail. Ces fourchettes vous donnent un premier repère. Après avoir discuté de votre besoin, je vous prépare un devis gratuit avec le détail de ce que je vais réaliser.",
   },
   {
-    question: "Comment se passe le paiement ?",
+    question: "Comment se passe le paiement ?",
     answer:
-      "Nous convenons de plusieurs paiements : un acompte pour démarrer, puis des versements aux étapes prévues et le solde à la livraison. Les montants, les dates et le moyen de paiement figurent dans le devis.",
+      "Nous convenons de plusieurs paiements : un acompte pour démarrer, puis des versements aux étapes prévues et le solde à la livraison. Les montants, les dates et le moyen de paiement figurent dans le devis.",
   },
   {
-    question: "Y a-t-il des coûts récurrents après la livraison ?",
+    question: "Y a-t-il des coûts récurrents après la livraison ?",
     answer:
-      "Oui, il faut prévoir le domaine, l’hébergement et les services externes utilisés par votre application. Je vous indique ces frais avant de commencer. Vous réglez ces services directement ; la maintenance éventuelle fait l’objet d’un accord séparé.",
+      "Oui, il faut prévoir le domaine, l’hébergement et les services externes utilisés par votre application. Je vous indique ces frais avant de commencer. Vous réglez ces services directement ; la maintenance éventuelle fait l’objet d’un accord séparé.",
   },
   {
-    question: "Proposez-vous la maintenance ?",
+    question: "Proposez-vous la maintenance ?",
     answer:
-      "Oui. Nous pouvons prévoir un suivi pour les mises à jour, les sauvegardes et les évolutions. Vous pouvez aussi confier cette partie à quelqu’un d’autre : je vous remets les accès et la documentation prévus au devis.",
+      "Oui. Nous pouvons prévoir un suivi pour les mises à jour, les sauvegardes et les évolutions. Vous pouvez aussi confier cette partie à quelqu’un d’autre : je vous remets les accès et la documentation prévus au devis.",
   },
   {
-    question: "Un site à 170 000 FCFA peut-il vraiment être de qualité ?",
+    question: "Un site à 170 000 FCFA peut-il vraiment être de qualité ?",
     answer:
       "Oui, pour un site de présentation avec peu de pages et des contenus prêts. Une plateforme avec comptes utilisateurs, paiements ou gestion métier demande davantage de travail. Je vous explique ce qui est inclus pour que vous puissiez comparer les offres.",
   },
