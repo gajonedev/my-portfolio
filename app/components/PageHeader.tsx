@@ -36,7 +36,7 @@ export default function PageHeader({
   const long = title.length > 48;
 
   return (
-    <div className="page-hero section-dark">
+    <div className="page-hero">
       <div aria-hidden="true" className="page-hero-sky" />
 
       <Container className="page-hero-inner">

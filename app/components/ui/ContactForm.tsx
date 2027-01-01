@@ -14,6 +14,7 @@ import {
   validService,
 } from "@/lib/acquisition";
 import { sendContact } from "@/app/actions/contact";
+import { useTheme } from "@/lib/use-theme";
 import GlowButton from "./GlowButton";
 import WhatsAppCta from "./WhatsAppCta";
 
@@ -29,6 +30,7 @@ export default function ContactForm({
   initialSource?: string;
 }) {
   const id = useId();
+  const theme = useTheme();
   const {
     register,
     handleSubmit,
@@ -277,7 +279,7 @@ export default function ContactForm({
           <Turnstile
             ref={turnstileRef}
             siteKey={SITE_KEY}
-            options={{ theme: "auto", size: "flexible" }}
+            options={{ theme, size: "flexible" }}
             onSuccess={setToken}
             onExpire={() => setToken("")}
             onError={() => {

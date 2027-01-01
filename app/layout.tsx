@@ -1,4 +1,5 @@
 import { serializeJsonLd } from "@/lib/seo";
+import { themeScript } from "@/lib/theme";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -32,11 +33,10 @@ const nevermind = localFont({
 
 const baseUrl = siteConfig.url;
 
-// Mobile browser bar (Chrome Android, Safari iOS 15+): same black as the
-// header, so the page runs edge to edge without a visible seam.
+// The theme-color tag is created by themeScript (lib/theme.ts), which keeps it
+// in step with the chosen theme.
 export const viewport: Viewport = {
-  themeColor: "#050507",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export const metadata: Metadata = {
@@ -195,8 +195,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    // data-theme is set by themeScript before React takes over
+    <html lang="fr" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}

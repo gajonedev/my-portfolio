@@ -19,7 +19,7 @@ const shortcuts = [
 // the line. Decorative only, the message is in the h1 below.
 export default function NotFound() {
   return (
-    <section className="nf section-dark">
+    <section className="nf">
       <div aria-hidden="true" className="nf-sky" />
 
       <div aria-hidden="true" className="nf-stage">

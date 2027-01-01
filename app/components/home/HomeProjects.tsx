@@ -16,7 +16,7 @@ export default function HomeProjects() {
   const total = projectsPreview.length;
 
   return (
-    <section id="projects" className="home-projects home-divider section-dark" data-projects>
+    <section id="projects" className="home-projects home-divider" data-projects>
       <div className="home-projects-pin" data-pin>
         <Container>
           <EditorialHeading

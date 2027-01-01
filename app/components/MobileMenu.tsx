@@ -25,7 +25,7 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /*
- * Full-screen menu: the night opens in a circle from the burger, the links
+ * Full-screen menu: the page opens in a circle from the burger, the links
  * rise out of their masks one by one and the horizon of the home page lights
  * up under them. With reduced motion it simply fades in.
  */
@@ -97,7 +97,7 @@ export default function MobileMenu({
       role="dialog"
       aria-modal="true"
       aria-label="Menu de navigation"
-      className="lg:hidden z-[60] fixed inset-0 text-foreground menu section-dark"
+      className="lg:hidden z-[60] fixed inset-0 text-foreground menu"
       {...reveal}
     >
       <div aria-hidden="true" className="menu-sky" />
@@ -183,7 +183,7 @@ export default function MobileMenu({
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 w-fit text-foreground"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#25d366]" />
+                <WhatsAppIcon className="w-4 h-4 text-(--whatsapp)" />
                 {contactInfo.phone}
               </a>
               <a href={`mailto:${contactInfo.email}`} className="w-fit text-foreground-muted">
@@ -191,7 +191,7 @@ export default function MobileMenu({
               </a>
             </div>
 
-            <div className="flex flex-wrap justify-between items-center gap-4 pt-5 border-white/[0.07] border-t text-foreground-subtle text-xs">
+            <div className="flex flex-wrap justify-between items-center gap-4 pt-5 border-ink/[0.07] border-t text-foreground-subtle text-xs">
               <ul className="flex gap-5">
                 {socialLinks.map((social) => (
                   <li key={social.name}>

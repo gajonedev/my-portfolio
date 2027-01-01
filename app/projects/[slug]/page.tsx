@@ -169,10 +169,10 @@ export default async function ProjectCaseStudyPage({
       </SectionWrapper>
 
       {/* Récit + fiche */}
-      <section className="relative py-20 md:py-28 section-dark">
+      <section className="relative py-20 md:py-28">
         <Container className="items-start gap-14 lg:gap-20 grid lg:grid-cols-[16rem_minmax(0,1fr)]">
           <aside className="lg:top-28 lg:sticky">
-            <dl className="flex flex-col divide-y divide-white/[0.07] text-sm card">
+            <dl className="flex flex-col divide-y divide-ink/[0.07] text-sm card">
               <div className="gap-4 grid grid-cols-2 p-5">
                 <div>
                   <dt className="font-mono text-[0.68rem] text-foreground-subtle uppercase tracking-[0.14em]">
@@ -258,7 +258,7 @@ export default async function ProjectCaseStudyPage({
                     <li
                       key={highlight.slice(0, 40)}
                       data-anim="fade"
-                      className="flex items-start gap-4 py-5 border-white/[0.07] border-t"
+                      className="flex items-start gap-4 py-5 border-ink/[0.07] border-t"
                     >
                       <Lightbulb className="mt-0.5 w-5 h-5 text-primary shrink-0" />
                       <p className="text-foreground-muted leading-relaxed">
@@ -275,7 +275,7 @@ export default async function ProjectCaseStudyPage({
 
       {/* Projet suivant */}
       {next && next.slug !== project.slug ? (
-        <section className="relative py-20 md:py-28 home-divider section-dark">
+        <section className="relative py-20 md:py-28 home-divider">
           <Container className="flex flex-col gap-10">
             <Link href={`/projects/${next.slug}`} className="next-project">
               <span className="flex flex-col gap-5 min-w-0">

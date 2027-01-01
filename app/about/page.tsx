@@ -170,7 +170,7 @@ export default async function AboutPage() {
             title="Des technologies répandues, faciles à reprendre"
             subtitle="Votre application reste maintenable, avec moi ou avec un autre développeur."
           />
-          <dl className="flex flex-col divide-y divide-white/[0.07] card" data-anim="card">
+          <dl className="flex flex-col divide-y divide-ink/[0.07] card" data-anim="card">
             {skills.map((category) => (
               <div
                 key={category.name}
@@ -183,7 +183,7 @@ export default async function AboutPage() {
                   {category.items.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1 border border-white/10 rounded-full text-foreground-muted text-xs"
+                      className="px-3 py-1 border border-ink/10 rounded-full text-foreground-muted text-xs"
                     >
                       {item}
                     </span>

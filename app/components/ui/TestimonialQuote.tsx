@@ -26,7 +26,7 @@ export default function TestimonialQuote({
         <blockquote className="font-display text-foreground text-xl md:text-2xl leading-snug tracking-[-0.01em]">
           {item.quote}
         </blockquote>
-        <figcaption className="flex items-center gap-3 mt-auto pt-5 border-white/[0.07] border-t">
+        <figcaption className="flex items-center gap-3 mt-auto pt-5 border-ink/[0.07] border-t">
           <span aria-hidden="true" className="w-10! h-10! text-sm! quote-avatar shrink-0">
             {initials}
           </span>
