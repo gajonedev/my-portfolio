@@ -13,6 +13,7 @@ import { contactHref, serviceFromPath } from "@/lib/acquisition";
 import Container from "./Container";
 import PillButton from "./home/PillButton";
 import LogoMark from "./ui/LogoMark";
+import ThemeToggle from "./ui/ThemeToggle";
 import MobileMenu from "./MobileMenu";
 import { navLinks, siteConfig } from "@/data";
 
@@ -155,12 +156,12 @@ export default function Header() {
         initial={{ y: 0 }}
         animate={{ y: hidden ? "-110%" : "0%" }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="top-0 z-50 fixed inset-x-0 text-foreground section-dark"
+        className="top-0 z-50 fixed inset-x-0 text-foreground"
       >
         <div
           data-scrolled={scrolled || undefined}
           className={`header-bar transition-colors duration-300 ${
-            scrolled ? "bg-[rgba(5,5,7,0.8)] backdrop-blur-xl" : "bg-transparent"
+            scrolled ? "bg-background/80 backdrop-blur-xl" : "bg-transparent"
           }`}
         >
           <Container className="flex justify-between items-center py-4">
@@ -170,7 +171,7 @@ export default function Header() {
                 <span className="font-display font-semibold text-foreground text-sm">
                   Néhémie Gandonou
                 </span>
-                <span className="font-body text-foreground-muted text-xs">
+                <span className="max-[359px]:hidden font-body text-foreground-muted text-xs">
                   {siteConfig.title}
                 </span>
               </span>
@@ -211,7 +212,8 @@ export default function Header() {
               })}
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 lg:gap-3">
+              <ThemeToggle />
               <div className="hidden lg:block">
                 <PillButton href={contextualContact} className="pill-sm">
                   Démarrer un projet

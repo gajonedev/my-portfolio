@@ -25,7 +25,7 @@ const socialIconMap: Record<
 
 // Brand fill revealed on hover (icon color on top keeps >= 4.5:1).
 const socialBrands: Record<string, { color: string; foreground: string }> = {
-  GitHub: { color: "#f0f6fc", foreground: "#0d1117" },
+  GitHub: { color: "var(--github)", foreground: "var(--github-ink)" },
   LinkedIn: { color: "#0a66c2", foreground: "#ffffff" },
   Twitter: { color: "#1d6fb8", foreground: "#ffffff" },
 };
@@ -36,7 +36,7 @@ const featuredCities = featuredCitySlugs
 
 export default function Footer() {
   return (
-    <footer className="section-dark relative bg-background py-14 text-foreground border-stroke border-t">
+    <footer className="relative bg-background py-14 text-foreground border-stroke border-t">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 mx-auto h-px w-1/3 bg-linear-to-r from-transparent via-primary to-transparent opacity-50 blur-[1px]"

@@ -8,16 +8,16 @@ import EditorialHeading from "./components/home/EditorialHeading";
 import QuoteStage from "./components/home/QuoteStage";
 import "./home.css";
 
-// One continuous dark scene: the hero horizon opens the page and comes back
+// One continuous scene: the hero horizon opens the page and comes back
 // in the finale. All copy is server-rendered; WebGL and GSAP only decorate.
 export default function Home() {
   return (
-    <div data-home className="home section-dark">
+    <div data-home className="home">
       <HomeHero />
       <HomeProjects />
       <HomeServices />
 
-      <section className="relative home-divider py-28 md:py-40 section-dark">
+      <section className="relative home-divider py-28 md:py-40">
         <Container className="gap-14 md:gap-20 grid">
           <EditorialHeading
             index="03"

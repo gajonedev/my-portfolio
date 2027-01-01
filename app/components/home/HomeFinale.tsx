@@ -9,7 +9,7 @@ import SplitWords from "./SplitWords";
 // action, so the page ends where it started.
 export default function HomeFinale() {
   return (
-    <section id="contact" className="home-finale home-divider section-dark" data-finale>
+    <section id="contact" className="home-finale home-divider" data-finale>
       <div aria-hidden="true" className="finale-sky" />
       <div aria-hidden="true" className="finale-beam" data-finale-beam />
 

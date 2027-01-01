@@ -142,7 +142,7 @@ export default async function TarifsPage() {
                   <p className="mt-2 text-foreground-muted text-sm leading-relaxed">
                     {tier.description}
                   </p>
-                  <div className="my-6 py-5 border-white/[0.07] border-y">
+                  <div className="my-6 py-5 border-ink/[0.07] border-y">
                     <span className="text-foreground-muted text-xs">
                       À partir de
                     </span>

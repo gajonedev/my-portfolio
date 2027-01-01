@@ -24,7 +24,7 @@ export default function ProjectCard({
   const href = `/projects/${project.slug}`;
 
   return (
-    <article className="group relative flex flex-col bg-(image:--card-surface) border border-(--card-edge) hover:border-primary/40 rounded-[1.75rem] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-primary has-[a:focus-visible]:outline-offset-4 h-full overflow-hidden transition hover:-translate-y-1 motion-reduce:hover:translate-y-0 duration-300">
+    <article className="group relative flex flex-col bg-(image:--card-surface) shadow-(--card-shadow) border border-(--card-edge) hover:border-primary/40 rounded-[1.75rem] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-primary has-[a:focus-visible]:outline-offset-4 h-full overflow-hidden transition hover:-translate-y-1 motion-reduce:hover:translate-y-0 duration-300">
       <div className="relative border-(--card-edge) border-b aspect-[16/10] overflow-hidden">
         {cover?.src ? (
           <Image

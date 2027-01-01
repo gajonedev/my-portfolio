@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 interface SectionWrapperProps {
   children: ReactNode;
   /**
-   * Kept for compatibility: every section is now dark, like the home page.
-   * The sections are told apart by the lit divider at their top edge.
+   * Kept for compatibility: every section shares the background of the theme
+   * and is told apart by the lit divider at its top edge.
    */
   variant?: "dark" | "light";
   id?: string;
@@ -14,8 +14,8 @@ interface SectionWrapperProps {
 }
 
 /**
- * Full-bleed section of the "horizon" design: dark tokens (see globals.css)
- * and the thin lit divider of the home page (.home-divider).
+ * Full-bleed section of the "horizon" design, with the thin lit divider of the
+ * home page (.home-divider).
  */
 export default function SectionWrapper({
   children,
@@ -25,7 +25,7 @@ export default function SectionWrapper({
   return (
     <section
       id={id}
-      className={`section-dark home-divider relative bg-background text-foreground ${className}`}
+      className={`home-divider relative bg-background text-foreground ${className}`}
     >
       {children}
     </section>

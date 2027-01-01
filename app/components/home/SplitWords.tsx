@@ -18,7 +18,7 @@ export default function SplitWords({ text, accent = [] }: SplitWordsProps) {
         return (
           <Fragment key={index}>
             <span className="sw" style={{ "--i": index } as React.CSSProperties}>
-              <span className={`sw-i${accent.includes(bare) ? " text-primary" : ""}`}>
+              <span className={`sw-i${accent.includes(bare) ? " text-(--primary-display)" : ""}`}>
                 {word}
               </span>
             </span>

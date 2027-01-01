@@ -10,7 +10,7 @@ import EditorialHeading from "./EditorialHeading";
 // (PageAnimations, [data-process]).
 export default function HomeProcess() {
   return (
-    <section className="relative home-divider py-28 md:py-40 section-dark">
+    <section className="relative home-divider py-28 md:py-40">
       <Container className="gap-16 md:gap-24 grid">
         <EditorialHeading
           index="04"

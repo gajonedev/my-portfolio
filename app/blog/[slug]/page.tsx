@@ -129,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
               alt=""
               width={40}
               height={40}
-              className="border border-white/15 rounded-full w-10 h-10 object-cover object-top"
+              className="border border-ink/15 rounded-full w-10 h-10 object-cover object-top"
             />
             <span className="font-medium text-foreground">{post.author}</span>
           </span>
@@ -162,7 +162,7 @@ export default async function BlogPostPage({ params }: Props) {
                   alt=""
                   width={48}
                   height={48}
-                  className="border border-white/15 rounded-full w-12 h-12 object-cover object-top shrink-0"
+                  className="border border-ink/15 rounded-full w-12 h-12 object-cover object-top shrink-0"
                 />
                 <div className="min-w-0">
                   <p className="font-semibold text-foreground">{post.author}</p>
@@ -180,7 +180,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 border border-white/10 rounded-full text-foreground-muted text-xs"
+                    className="px-3 py-1 border border-ink/10 rounded-full text-foreground-muted text-xs"
                   >
                     #{tag}
                   </span>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { HeroRenderer } from "./heroRenderer";
+import { readTheme, subscribeTheme } from "@/lib/theme";
 import { hasHardwareWebGL, webglForced } from "./gpu";
 
 // Decorative WebGL layer of the hero. Three.js is fetched once the browser is
@@ -31,7 +32,10 @@ export default function HeroScene() {
       const { createHeroRenderer } = await import("./heroRenderer");
       if (cancelled) return;
       try {
-        renderer = createHeroRenderer(canvas, host, { reduced });
+        renderer = createHeroRenderer(canvas, host, {
+          reduced,
+          theme: readTheme(),
+        });
       } catch {
         return; // no WebGL: the CSS horizon stays
       }
@@ -48,12 +52,16 @@ export default function HeroScene() {
     const onPause = (event: Event) =>
       renderer?.setPaused((event as CustomEvent<boolean>).detail);
     host.addEventListener("hero:pause", onPause);
+    const unsubscribeTheme = subscribeTheme(() =>
+      renderer?.setTheme(readTheme()),
+    );
 
     return () => {
       cancelled = true;
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
       host.removeEventListener("hero:pause", onPause);
+      unsubscribeTheme();
       delete host.dataset.webgl;
       renderer?.dispose();
     };

@@ -88,7 +88,7 @@ export default async function ServicesPage() {
                     ))}
                   </ul>
                   {price ? (
-                    <p className="pt-5 border-white/[0.07] border-t text-foreground-muted text-sm">
+                    <p className="pt-5 border-ink/[0.07] border-t text-foreground-muted text-sm">
                       À partir de{" "}
                       <span className="font-display font-semibold text-foreground text-xl">
                         {price}
@@ -162,7 +162,7 @@ export default async function ServicesPage() {
               {aboutGuarantees.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 py-4 border-white/[0.07] border-t"
+                  className="flex items-start gap-3 py-4 border-ink/[0.07] border-t"
                 >
                   <CheckCircle className="mt-0.5 w-5 h-5 text-primary shrink-0" />
                   <span className="text-foreground-muted leading-relaxed">

@@ -50,7 +50,7 @@ export default async function ContactPage({
       />
       <SectionWrapper className="py-16 md:py-24">
         <Container className="items-start gap-8 grid lg:grid-cols-[1.5fr_1fr]">
-          <div className="relative bg-[#08080b] border border-white/[0.08] rounded-[2rem] overflow-hidden" data-anim="card">
+          <div className="relative bg-(image:--card-surface) shadow-(--card-shadow) border border-ink/[0.08] rounded-[2rem] overflow-hidden" data-anim="card">
             <ContactAura />
             <ContactForm
               initialService={selected}

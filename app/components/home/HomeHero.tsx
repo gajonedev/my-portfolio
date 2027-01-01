@@ -12,7 +12,7 @@ export default function HomeHero() {
     <section
       data-hero
       aria-labelledby="hero-title"
-      className="-mt-17 home-hero section-dark"
+      className="-mt-17 home-hero"
     >
       <script dangerouslySetInnerHTML={{ __html: introScript }} />
       <IntroController />

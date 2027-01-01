@@ -38,9 +38,11 @@ légales, une page SEO dédiée et un formulaire de contact sécurisé.
 ## 🚀 Fonctionnalités
 
 - **Next.js 16 App Router** — React Server Components, Server Actions, rendu statique.
-- **Design system par remapping de tokens** — des variables CSS sémantiques sont
-  remappées par section via les classes `.section-dark` / `.section-light`
-  (pas de toggle clair/sombre, le markup s'adapte tout seul).
+- **Thèmes sombre et clair** : un seul jeu de variables CSS sémantiques, avec
+  deux valeurs (`:root` et `:root[data-theme="light"]` dans `app/globals.css`).
+  Le sombre est le thème par défaut. Le choix est gardé dans `localStorage` et
+  appliqué avant le premier affichage (`lib/theme.ts`). Le nouveau thème s'ouvre
+  en cercle depuis le bouton du header.
 - **Animations signature**
   - _Hero_ : titre visible dès le premier rendu, border-beam à double trace autour du portrait.
   - _Spotlight cards_ : glow qui suit le curseur avec **parallax** (cœur rapide,

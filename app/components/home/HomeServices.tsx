@@ -8,7 +8,7 @@ import { serviceVisual } from "./ServiceVisuals";
 
 export default function HomeServices() {
   return (
-    <section id="services" className="relative home-divider py-28 md:py-40 section-dark">
+    <section id="services" className="relative home-divider py-28 md:py-40">
       <Container className="gap-14 md:gap-20 grid">
         <EditorialHeading
           index="02"

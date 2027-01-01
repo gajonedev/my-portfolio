@@ -28,7 +28,7 @@ export default function FinalCta({
   id,
 }: FinalCtaProps) {
   return (
-    <section id={id} className="home-finale page-finale home-divider section-dark">
+    <section id={id} className="home-finale page-finale home-divider">
       <div aria-hidden="true" className="finale-sky" />
       <div aria-hidden="true" className="finale-beam" data-finale-beam />
 
