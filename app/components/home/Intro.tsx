@@ -1,8 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { introScript } from "@/lib/intro";
 
 // Markup of the entrance. Hidden unless the inline script of <head> asked for
-// it (lib/intro.ts). The logo is the untouched file, uncovered by a mask that
-// follows the stroke of the G, then cut into its letters, which rise in turn.
+// it (lib/intro.ts). The logo is the drawing of the file itself, put in the page
+// at build time so that no lost request can cancel the entrance. A mask that
+// follows the stroke of the G uncovers it, then its letters rise in turn.
+const LOGO = readFileSync(join(process.cwd(), "public/brand/gajone-logo-fond-sombre.svg"), "utf8")
+  .match(/<path [^>]+>/g)!
+  .join("");
+
 const LETTERS = [
   "M250 20H354V236H250Z",
   "M354 20H446V185H430V236H354Z",
@@ -14,7 +21,6 @@ const LETTERS = [
 
 export default function Intro() {
   const area = { x: 20, y: 20, width: 711, height: 216 };
-  const logo = "/brand/gajone-logo-fond-sombre.svg";
   return (
     <>
       <div id="intro" aria-hidden="true" className="intro" suppressHydrationWarning>
@@ -41,13 +47,17 @@ export default function Intro() {
               <path d={shape} />
             </clipPath>
           ))}
-          <image href={logo} {...area} mask="url(#intro-trace)" />
+          <defs>
+            <g id="intro-drawing" dangerouslySetInnerHTML={{ __html: LOGO }} />
+          </defs>
+          <g mask="url(#intro-trace)">
+            <use href="#intro-drawing" />
+          </g>
           <g clipPath="url(#intro-word)">
             {LETTERS.map((shape, index) => (
-              <image
+              <use
                 key={shape}
-                href={logo}
-                {...area}
+                href="#intro-drawing"
                 clipPath={`url(#intro-letter-${index})`}
                 className="intro-letter"
                 style={{ "--i": index } as React.CSSProperties}

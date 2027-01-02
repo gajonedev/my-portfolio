@@ -49,9 +49,9 @@ export const introScript = `(${function intro() {
     ball.animate([{ transform: ball.style.transform }, { transform: `translate(${x}px,${y}px) scale(${r / 20})` }], timing);
     box.animate([{ clipPath: `circle(${reach}px at ${x}px ${y}px)` }, { clipPath: `circle(${r * 0.98}px at ${x}px ${y}px)` }], timing).onfinish = end;
   };
-  const skip = (event?: Event) => {
+  const skip = (event: Event) => {
     // what is left of the gesture that reloaded the page is not a wish to skip
-    if (event && performance.now() - shown < GRACE) return;
+    if (performance.now() - shown < GRACE) return;
     if (event instanceof KeyboardEvent && (event.repeat || event.ctrlKey || event.metaKey || /^(Control|Meta|Alt|Shift|F\d+)$/.test(event.key))) return;
     leave(true);
   };
@@ -85,12 +85,8 @@ export const introScript = `(${function intro() {
     if (document.visibilityState !== "visible") return;
     document.removeEventListener("visibilitychange", start);
     shown = performance.now();
-    const logo = new Image();
-    logo.onload = () => requestAnimationFrame(tick);
-    logo.onerror = () => skip();
-    logo.src = "/brand/gajone-logo-fond-sombre.svg";
-    // never in the way: a slow connection goes straight to the page
-    setTimeout(() => begun || skip(), 1800);
+    requestAnimationFrame(tick);
+    // never in the way, whatever happens
     setTimeout(() => root.dataset.intro && end(), 7000);
   };
   document.addEventListener("visibilitychange", start);
