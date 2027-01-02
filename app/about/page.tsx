@@ -3,6 +3,7 @@ import Link from "next/link";
 import Voices from "../components/home/Voices";
 import FinalCta from "../components/ui/FinalCta";
 import Portrait from "../components/ui/Portrait";
+import Rise from "../components/ui/Rise";
 import Rows from "../components/ui/Rows";
 import SectionHeading from "../components/ui/SectionHeading";
 import { aboutStats, projects, siteConfig, skills, values } from "@/data";
@@ -39,7 +40,9 @@ export default function AboutPage() {
       <div className="opening">
         <div className="items-end gap-x-24 gap-y-12 grid lg:grid-cols-[1.35fr_1fr] wrap">
           <div className="gap-7 grid lg:pb-16">
-            <h1 className="t-1">Développeur de logiciels à Cotonou</h1>
+            <h1 className="t-1">
+              <Rise text="Développeur de logiciels à Cotonou" />
+            </h1>
             <p className="max-w-xl lead">
               Je suis Néhémie Gandonou. Derrière un logiciel, il y a des écrans, des règles, des
               données et surtout des personnes : mon travail est de relier tout cela.

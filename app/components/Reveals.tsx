@@ -14,7 +14,10 @@ export default function Reveals() {
 
   useEffect(() => {
     // the page change animation never runs on the first visit
-    if (pathname !== first.current) document.documentElement.dataset.navigated = "";
+    if (pathname !== first.current) {
+      document.documentElement.dataset.navigated = "";
+      delete document.documentElement.dataset.introText;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(

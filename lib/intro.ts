@@ -1,13 +1,17 @@
-// Entrance of the home page, at every load or reload: the dot of the logo draws
-// the G from end to end, the name rises, then the dot becomes the ball of the
-// maquette and the title follows. Both scripts are inline so it starts with the
-// first paint, before React.
+// Entrance of the site, at every load or reload of any page: the dot of the logo
+// draws the G from end to end, the name rises, then the dot joins the page and
+// the title follows. On the home page it becomes the ball of the maquette,
+// elsewhere the dot of the logo in the header. Both scripts are inline so it
+// starts with the first paint, before React.
+//
+// On <html>: data-intro is the veil ("run", then "out"), data-intro-text the
+// title ("wait", then "in", "late" or "quick"). See app/styles/intro.css.
 
 /** In <head>: decides whether the entrance plays. Never when coming from
  * another page of the site, or back to this one. */
-export const introGate = `(function(){try{var d=document,n=performance.getEntriesByType("navigation")[0],t=n?n.type:"";if(location.pathname!=="/"||t==="back_forward"||t!=="reload"&&d.referrer.indexOf(location.origin+"/")===0||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.documentElement.dataset.intro="run"}catch(e){}})()`;
+export const introGate = `(function(){try{var d=document,n=performance.getEntriesByType("navigation")[0],t=n?n.type:"";if(t==="back_forward"||t!=="reload"&&d.referrer.indexOf(location.origin+"/")===0||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.documentElement.dataset.intro="run"}catch(e){}})()`;
 
-/** Right after the markup of the entrance (components/home/Intro.tsx). */
+/** Right after the markup of the entrance (components/Intro.tsx). */
 export const introScript = `(${function intro() {
   const root = document.documentElement;
   const box = document.getElementById("intro");
@@ -15,7 +19,7 @@ export const introScript = `(${function intro() {
   const svg = box.querySelector("svg")!;
   const trace = box.querySelector<SVGPathElement>("[data-trace]")!;
   const ball = box.querySelector<HTMLElement>("[data-ball]")!;
-  const DRAW = 1100, HOP = 340, HOLD = 2200, LATE = 3400, GRACE = 400;
+  const DRAW = 1100, HOP = 340, HOLD = 2200, LATE = 3400, GRACE = 400, TEXT = 2800;
   const DOT = [194.2, 76.3];
   const length = trace.getTotalLength();
   let shown = Infinity, begun = 0, leaving = false, at = [0, 0, 0];
@@ -28,23 +32,32 @@ export const introScript = `(${function intro() {
   };
   const end = () => {
     delete root.dataset.intro;
-    delete root.dataset.introQuick;
     stop.forEach(([type, f]) => window.removeEventListener(type, f));
+  };
+  // where the dot goes, and its size there
+  const landing = () => {
+    const h = window.innerHeight;
+    const read = (name: string, other: number) => parseFloat(root.style.getPropertyValue(name)) || other;
+    if (document.querySelector("[data-story]") && window.scrollY <= h * 0.06)
+      return [read("--ball-x", window.innerWidth * 0.5), read("--ball-y", h * 0.72), read("--ball-r", 12)];
+    const logo = Array.from(document.querySelectorAll(".header .logo img")).find((image) => image.getClientRects().length);
+    const r = logo?.getBoundingClientRect();
+    if (!r || r.top < 0) return [at[0], at[1], 0];
+    const k = r.width / 711;
+    return [r.left + (DOT[0] - 20) * k, r.top + (DOT[1] - 20) * k, 20 * k];
   };
   const leave = (quick: boolean) => {
     if (leaving) return;
     leaving = true;
-    const read = (name: string, other: number) => parseFloat(root.style.getPropertyValue(name)) || other;
     const w = window.innerWidth, h = window.innerHeight;
-    // reloaded further down the page: the maquette is out of sight, the dot fades where it is
-    const away = window.scrollY > h * 0.06;
-    const x = away ? at[0] : read("--ball-x", w * 0.5);
-    const y = away ? at[1] : read("--ball-y", h * 0.72);
-    const r = away ? 0 : read("--ball-r", 12);
+    const [x, y, r] = landing();
+    // a veil that closes on the header uncovers the title last
+    const late = y < h * 0.25;
     const reach = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
     const timing = { duration: quick ? 480 : 950, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" as const };
-    if (quick) root.dataset.introQuick = "";
     root.dataset.intro = "out";
+    if (root.dataset.introText) root.dataset.introText = quick ? "quick" : late ? "late" : "in";
+    setTimeout(() => delete root.dataset.introText, TEXT);
     window.dispatchEvent(new Event("intro:out"));
     ball.animate([{ transform: ball.style.transform }, { transform: `translate(${x}px,${y}px) scale(${r / 20})` }], timing);
     box.animate([{ clipPath: `circle(${reach}px at ${x}px ${y}px)` }, { clipPath: `circle(${r * 0.98}px at ${x}px ${y}px)` }], timing).onfinish = end;
@@ -65,7 +78,7 @@ export const introScript = `(${function intro() {
     begun = begun || now;
     const t = now - begun;
     // the page has been painted once under the entrance: its text can now wait
-    if (t > 250 && root.dataset.intro === "run") root.dataset.intro = "play";
+    if (t > 250 && !root.dataset.introText) root.dataset.introText = "wait";
     const p = ease(Math.min(1, t / DRAW));
     trace.style.strokeDashoffset = String(1 - p);
     if (t < DRAW) {
@@ -76,7 +89,8 @@ export const introScript = `(${function intro() {
       put(q.x + (DOT[0] - q.x) * k, q.y + (DOT[1] - q.y) * k * k, Math.sin(k * Math.PI) * 26);
       if (k === 1) box.dataset.word = "";
     }
-    if (t > HOLD && (root.dataset.maquette || t > LATE)) return leave(false);
+    // the home page lends its ball as soon as the maquette is there
+    if (t > HOLD && (root.dataset.maquette || t > LATE || !document.querySelector("[data-story]"))) return leave(false);
     requestAnimationFrame(tick);
   };
   put(146, 144, 0);
@@ -87,7 +101,11 @@ export const introScript = `(${function intro() {
     shown = performance.now();
     requestAnimationFrame(tick);
     // never in the way, whatever happens
-    setTimeout(() => root.dataset.intro && end(), 7000);
+    setTimeout(() => {
+      if (!root.dataset.intro) return;
+      delete root.dataset.introText;
+      end();
+    }, 7000);
   };
   document.addEventListener("visibilitychange", start);
   start();

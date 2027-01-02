@@ -1,15 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { introScript } from "@/lib/intro";
+import { logoPaths } from "@/lib/logo";
 
-// Markup of the entrance. Hidden unless the inline script of <head> asked for
-// it (lib/intro.ts). The logo is the drawing of the file itself, put in the page
-// at build time so that no lost request can cancel the entrance. A mask that
-// follows the stroke of the G uncovers it, then its letters rise in turn.
-const LOGO = readFileSync(join(process.cwd(), "public/brand/gajone-logo-fond-sombre.svg"), "utf8")
-  .match(/<path [^>]+>/g)!
-  .join("");
-
+// Markup of the entrance, on every page. Hidden unless the inline script of
+// <head> asked for it (lib/intro.ts). The logo is in the page so that no lost
+// request can cancel the entrance. A mask that follows the stroke of the G
+// uncovers it, then its letters rise in turn.
 const LETTERS = [
   "M250 20H354V236H250Z",
   "M354 20H446V185H430V236H354Z",
@@ -48,7 +43,11 @@ export default function Intro() {
             </clipPath>
           ))}
           <defs>
-            <g id="intro-drawing" dangerouslySetInnerHTML={{ __html: LOGO }} />
+            <g id="intro-drawing">
+              {logoPaths.map((path) => (
+                <path key={path.d} {...path} />
+              ))}
+            </g>
           </defs>
           <g mask="url(#intro-trace)">
             <use href="#intro-drawing" />

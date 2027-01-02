@@ -1,0 +1,84 @@
+@layer components {
+  /* ---- entrance (lib/intro.ts) */
+  .intro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #2e1f3b;
+  }
+  [data-intro] .intro {
+    display: grid;
+    place-items: center;
+  }
+  .intro-logo {
+    width: min(70vw, 30rem);
+    height: auto;
+    overflow: visible;
+  }
+  .intro-letter {
+    translate: 0 200px;
+    transition: translate 0.75s var(--ease) calc(var(--i) * 45ms);
+  }
+  .intro[data-word] .intro-letter {
+    translate: 0 0;
+  }
+  [data-intro="out"] .intro-logo {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .intro-ball {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f09a76;
+    will-change: transform;
+  }
+
+  /* ---- the title and what follows it, as the veil uncovers them */
+  .rise,
+  .rise > span {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .rise {
+    clip-path: inset(-0.2em -0.1em);
+  }
+  [data-intro-text] .rise > span {
+    animation: rise 1s var(--ease) calc(var(--after) + var(--i) * 60ms) both;
+  }
+  [data-intro-text] h1:has(.rise) ~ * {
+    animation: follow 1s var(--ease) calc(var(--after) + 0.42s) both;
+  }
+  [data-intro-text] h1:has(.rise) ~ * ~ * {
+    animation-delay: calc(var(--after) + 0.56s);
+  }
+  [data-intro-text] {
+    --after: 0.36s;
+  }
+  [data-intro-text="late"] {
+    --after: 0.6s;
+  }
+  [data-intro-text="quick"] {
+    --after: 0s;
+  }
+  /* held under the veil */
+  [data-intro-text="wait"] :is(.rise > span, h1:has(.rise) ~ *) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 1.3em;
+  }
+}
+@keyframes follow {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
