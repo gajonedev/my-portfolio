@@ -9,6 +9,7 @@ import { themeScript } from "@/lib/theme";
 import AcquisitionTracker from "./components/AcquisitionTracker";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import Intro from "./components/Intro";
 import Reveals from "./components/Reveals";
 import FloatingWhatsApp from "./components/ui/FloatingWhatsApp";
 import "./globals.css";
@@ -210,6 +211,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <Intro />
         <a href="#main-content" className="skip-link">
           Aller au contenu
         </a>

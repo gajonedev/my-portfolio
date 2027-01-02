@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { PieceName } from "@/lib/maquette/pieces";
 import Piece from "./ui/Piece";
+import Rise from "./ui/Rise";
 
 export interface Crumb {
   label: string;
@@ -48,7 +49,9 @@ export default function PageHeader({
               </ol>
             </nav>
           )}
-          <h1 className={`t-1 ${title.length > 44 ? "is-long" : ""}`}>{title}</h1>
+          <h1 className={`t-1 ${title.length > 44 ? "is-long" : ""}`}>
+            <Rise text={title} />
+          </h1>
           {description && <p className="max-w-2xl lead">{description}</p>}
           {children}
         </div>

@@ -1,6 +1,5 @@
 import { pricingTiers, servicesDetailed } from "@/data";
 import Boards from "./components/home/Boards";
-import Intro from "./components/home/Intro";
 import Method from "./components/home/Method";
 import ServiceShelf, { type ShelfItem } from "./components/home/ServiceShelf";
 import Story from "./components/home/Story";
@@ -35,7 +34,6 @@ const shelf: ShelfItem[] = ORDER.flatMap((slug) => {
 export default function Home() {
   return (
     <>
-      <Intro />
       <Story />
       <Boards />
 

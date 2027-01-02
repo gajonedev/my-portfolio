@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Button, { MoreLink } from "./components/ui/Button";
 import Piece from "./components/ui/Piece";
+import Rise from "./components/ui/Rise";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
@@ -23,7 +24,9 @@ export default function NotFound() {
           <Piece name="perdu" eager />
         </div>
         <div className="justify-items-start gap-7 grid">
-          <h1 className="t-1">La route s’arrête ici</h1>
+          <h1 className="t-1">
+            <Rise text="La route s’arrête ici" />
+          </h1>
           <p className="max-w-lg lead">
             Cette page n’existe pas ou a changé d’adresse. Repartez de l’accueil, ou allez
             directement à ce qui vous intéresse.
